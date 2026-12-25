@@ -7,26 +7,32 @@
 <meta name="description" content="Romaannexus is a founder-led digital studio in Pakistan, working worldwide. Websites, e-commerce, AI & automation, media, creative development and truck dispatching services.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#F7F4EE">
-<!-- TODO: replace YOUR-DOMAIN.example with your real domain everywhere before launch (canonical, OG, JSON-LD logo) -->
-<link rel="canonical" href="https://YOUR-DOMAIN.example/">
+<link rel="canonical" href="https://romaannexus.online/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Romaannexus">
 <meta property="og:title" content="Romaannexus — Websites that sell. Stories that stay.">
 <meta property="og:description" content="Founder-led digital studio. Web · E-commerce · AI · Media · Creative · Truck Dispatching. Pakistan → Worldwide.">
-<meta property="og:url" content="https://YOUR-DOMAIN.example/">
-<meta property="og:image" content="2.jpeg"><!-- RN banner — make absolute URL after deploy -->
+<meta property="og:url" content="https://romaannexus.online/">
+<meta property="og:image" content="https://romaannexus.online/2.jpeg">
+<meta property="og:image" content="https://romaannexus.online/2.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Romaannexus — Independent Digital Studio">
 <meta name="twitter:description" content="Websites that sell. Stories that stay. Pakistan → Worldwide.">
-<meta name="twitter:image" content="2.jpeg">
-<!-- Search / tab logo: real 192x192 file first (crawlable by Google), RN badge fallback so it is never blank -->
+<meta name="twitter:image" content="https://romaannexus.online/2.jpeg">
+<!-- Tab / search icon: every likely path of your 192x192 file (17) is declared so browsers AND Google find a real one; RN badge is the last resort so it is never blank. JS then pins the verified file. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5B41'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F7F4EE' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E">
-<link rel="icon" type="image/png" sizes="192x192" href="17.png" data-real-icon>
-<link rel="apple-touch-icon" href="17.png" data-real-icon>
+<link rel="icon" type="image/png" sizes="192x192" href="17.png" data-icon-cand>
+<link rel="icon" type="image/jpeg" sizes="192x192" href="17.jpeg" data-icon-cand>
+<link rel="icon" type="image/jpeg" sizes="192x192" href="17.jpg" data-icon-cand>
+<link rel="icon" type="image/webp" sizes="192x192" href="17.webp" data-icon-cand>
+<link rel="icon" type="image/png" sizes="192x192" href="1.png" data-icon-cand>
+<link rel="icon" type="image/jpeg" sizes="192x192" href="1.jpeg" data-icon-cand>
+<link rel="apple-touch-icon" href="17.png" data-icon-cand>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Romaannexus","url":"https://YOUR-DOMAIN.example/","logo":"https://YOUR-DOMAIN.example/17.png","image":"https://YOUR-DOMAIN.example/17.png","email":"romaannexus@gmail.com","slogan":"Websites that sell. Stories that stay.","description":"Founder-led digital studio building websites, e-commerce, AI tools, media and creative projects, with truck dispatching services.","founder":{"@type":"Person","name":"Asadjevan","url":"https://asadjevan.online"},"areaServed":"Worldwide","address":{"@type":"PostalAddress","addressCountry":"PK"},"sameAs":["https://www.instagram.com/romaannexus/","https://www.facebook.com/profile.php?id=61578302042169","https://www.youtube.com/channel/UCdIW2E58c8Rss_DksgxfXog","https://www.tiktok.com/@romaannexus","https://x.com/Romaannexus","https://github.com/romaannexus"],"knowsAbout":["Web development","E-commerce","AI automation","Media production","Motion graphics","2D game development","Truck dispatching"]}
+{"@context":"https://schema.org","@type":"Organization","name":"Romaannexus","url":"https://romaannexus.online/","logo":["https://romaannexus.online/17.png","https://romaannexus.online/17.jpeg","https://romaannexus.online/17.jpg","https://romaannexus.online/1.jpeg"],"image":["https://romaannexus.online/17.png","https://romaannexus.online/17.jpeg"],"email":"romaannexus@gmail.com","slogan":"Websites that sell. Stories that stay.","description":"Founder-led digital studio building websites, e-commerce, AI tools, media and creative projects, with truck dispatching services.","founder":{"@type":"Person","name":"Asadjevan","url":"https://asadjevan.online"},"areaServed":"Worldwide","address":{"@type":"PostalAddress","addressCountry":"PK"},"sameAs":["https://www.instagram.com/romaannexus/","https://www.facebook.com/profile.php?id=61578302042169","https://www.youtube.com/channel/UCdIW2E58c8Rss_DksgxfXog","https://www.tiktok.com/@romaannexus","https://x.com/Romaannexus","https://github.com/romaannexus"],"knowsAbout":["Web development","E-commerce","AI automation","Media production","Motion graphics","2D game development","Truck dispatching"]}
 </script>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -40,6 +46,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 :root{
 --paper:#F7F4EE;--paper2:#EFEAE1;--card:#FDFBF7;--ink:#141715;--ink2:#3E4540;--mut:#6E746B;
 --green:#1E5B41;--green2:#2E7D5B;--deep:#0F241C;--deep2:#16332A;--orange:#C96F3B;--line:#DFD9CC;
+--wa:#1FA855;--wa2:#178A45;
 --disp:"Sora",system-ui,sans-serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
 --serif:"Fraunces",Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 --sh1:0 1px 2px rgba(20,23,21,.04),0 8px 20px -12px rgba(20,23,21,.12);
@@ -48,7 +55,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 --r:16px;--wrap:1240px;--pad:clamp(18px,4vw,44px)
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--green) var(--paper2);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px;border:2px solid var(--paper2)}
+::-webkit-scrollbar-thumb:hover{background:var(--orange)}
 body{font-family:var(--sans);font-size:16.5px;line-height:1.7;color:var(--ink);background:var(--paper);overflow-x:clip}
 body::after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.045;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 img{display:block;max-width:100%}
@@ -83,6 +94,8 @@ p{color:var(--ink2)}
 .btn-light:hover{background:var(--orange);border-color:var(--orange);color:#fff}
 .btn-line-light{background:transparent;color:var(--paper);border-color:rgba(247,244,238,.45);box-shadow:none}
 .btn-line-light:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa2);border-color:var(--wa2);color:#fff}
 .link-arrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.93rem;color:var(--green);border-bottom:1.5px solid transparent;transition:.25s}
 .link-arrow .ic{width:16px;height:16px;transition:transform .25s}
 .link-arrow:hover{border-color:var(--green)}
@@ -394,6 +407,19 @@ body.lock{overflow:hidden}
 .contact{padding:clamp(64px,9vw,120px) 0;background:radial-gradient(40% 36% at 100% 0%,rgba(30,91,65,.05),transparent 60%)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,64px);align-items:start}
 .form-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3.5vw,40px);box-shadow:var(--sh2)}
+.chan{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--paper2);border:1px solid var(--line);padding:6px;border-radius:999px;margin-bottom:20px}
+.chan-btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 14px;border-radius:999px;font-weight:700;font-size:.88rem;color:var(--ink2);transition:.25s}
+.chan-btn .ic{width:17px;height:17px}
+.chan-btn:hover{color:var(--ink)}
+.chan-btn[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:var(--sh1)}
+.chan-btn.wa[aria-pressed="true"]{background:var(--wa);color:#fff}
+.wa-lede{font-size:.9rem;margin-bottom:16px}
+.wa-lede b{color:var(--wa2)}
+.wa-note{display:none;font-size:.85rem;background:#EAF3EC;border:1.5px solid #9CC5A9;color:#1C4A32;border-radius:11px;padding:12px 14px}
+.wa-note.show{display:block}
+.wa-help{font-size:.76rem;color:var(--mut)}
+.switch-line{font-size:.82rem;color:var(--mut)}
+.switch-line button{color:var(--green);font-weight:700;text-decoration:underline;font-size:inherit}
 .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .field{display:flex;flex-direction:column;gap:7px}
 .field.full{grid-column:1/-1}
@@ -458,24 +484,28 @@ footer h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:#7
 .ft-bottom .socials a{background:transparent;border-color:rgba(237,233,223,.2);color:#B9C4BA;box-shadow:none}
 .ft-bottom .socials a:hover{background:#7FC8A4;border-color:#7FC8A4;color:var(--deep)}
 .ft-credit{font-family:var(--serif);font-style:italic;color:#8FA095}
-/* right-side quick-links rail — always visible, user can hide */
-#rail{position:fixed;right:12px;bottom:96px;z-index:941;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;background:rgba(253,251,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh2);max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px)}
-.rail-list{display:flex;flex-direction:column;gap:8px;overflow-y:auto;scrollbar-width:none;padding:2px}
-.rail-list::-webkit-scrollbar{display:none}
+/* right rail — visible column + labelled hide / show */
+#rail{position:fixed;right:12px;bottom:96px;z-index:941;width:58px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;background:rgba(253,251,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh2);max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px)}
+.rail-list{display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding:2px;scrollbar-width:thin;scrollbar-color:var(--green) transparent}
+.rail-list::-webkit-scrollbar{width:4px}
+.rail-list::-webkit-scrollbar-track{background:transparent}
+.rail-list::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px;border:0}
+.rail-list::-webkit-scrollbar-thumb:hover{background:var(--orange)}
 .rail-a{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--green);box-shadow:var(--sh1);transition:transform .2s,background .2s,color .2s;flex:none}
 .rail-a:hover{transform:scale(1.08);background:var(--green);border-color:var(--green);color:var(--paper)}
-.rail-a.wa{background:#1FA855;border-color:#1FA855;color:#fff}
-.rail-a.wa:hover{background:#178A45}
+.rail-a.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.rail-a.wa:hover{background:var(--wa2)}
 .rail-a .ic{width:18px;height:18px}
 .rail-a .tip{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;background:var(--ink);color:var(--paper);font-size:.7rem;font-weight:700;padding:6px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--sh1)}
 .rail-a:hover .tip,.rail-a:focus-visible .tip{opacity:1}
 @media (pointer:coarse){.rail-a .tip{display:none}}
-.rail-hide{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--mut);display:grid;place-items:center;flex:none;transition:.2s}
-.rail-hide:hover{background:var(--paper2);color:var(--ink)}
-.rail-hide .ic{width:15px;height:15px}
-#railTab{position:fixed;right:12px;bottom:96px;z-index:941;width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;box-shadow:var(--sh2);transition:transform .25s,background .25s}
-#railTab:hover{transform:scale(1.07);background:var(--green2)}
-#railTab .ic{width:19px;height:19px}
+.rail-hide{width:46px;height:28px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:4px;font-size:.58rem;font-weight:800;letter-spacing:.06em;flex:none;transition:.2s}
+.rail-hide:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.rail-hide .ic{width:12px;height:12px}
+#railTab{position:fixed;right:12px;bottom:96px;z-index:941;width:42px;padding:12px 0;border-radius:999px;background:var(--green);color:var(--paper);display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:var(--sh2);transition:transform .25s,background .25s}
+#railTab:hover{transform:scale(1.06);background:var(--green2)}
+#railTab .ic{width:16px;height:16px}
+#railTab span{writing-mode:vertical-rl;font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.22em}
 #toTop{position:fixed;left:16px;bottom:16px;z-index:940;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;opacity:0;visibility:hidden;translate:0 12px;transition:.35s;box-shadow:var(--sh2)}
 #toTop.show{opacity:1;visibility:visible;translate:0 0}
 #toTop:hover{background:var(--orange)}
@@ -501,11 +531,11 @@ dialog::backdrop{background:rgba(15,36,28,.55);backdrop-filter:blur(3px)}
 .talk-opt small{display:block;font-size:.76rem;color:var(--mut)}
 .talk-opt .t-arrow{margin-left:auto;color:var(--mut);width:17px;height:17px;flex:none;transition:transform .25s}
 .talk-opt:hover .t-arrow{transform:translateX(4px);color:var(--green)}
-.talk-opt.wa{background:#1FA855;border-color:#1FA855;color:#fff}
+.talk-opt.wa{background:var(--wa);border-color:var(--wa);color:#fff}
 .talk-opt.wa small{color:rgba(255,255,255,.85)}
 .talk-opt.wa .t-ic{background:rgba(255,255,255,.18);color:#fff}
 .talk-opt.wa .t-arrow{color:#fff}
-.talk-opt.wa:hover{background:#178A45;border-color:#178A45}
+.talk-opt.wa:hover{background:var(--wa2);border-color:var(--wa2)}
 .t-badge{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;background:var(--orange);color:#fff;padding:4px 9px;border-radius:999px;margin-left:auto;flex:none}
 .talk-opt.wa .t-badge{background:rgba(255,255,255,.22)}
 .talk-opt.wa .t-badge + .t-arrow{margin-left:10px}
@@ -551,6 +581,7 @@ dialog::backdrop{background:rgba(15,36,28,.55);backdrop-filter:blur(3px)}
 .flow-arrow{transform:rotate(90deg);align-self:center}
 .ft-grid{grid-template-columns:1fr}
 .pg-hint{margin-left:0;width:100%}
+.chan{grid-template-columns:1fr}
 }
 @media (min-width:721px){.hero-chips-m{display:none}}
 @media (max-width:430px){
@@ -560,11 +591,12 @@ body{font-size:15.5px}
 .dp-grid{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr}
 .ex-nums{gap:12px}
-#rail{right:10px;bottom:88px;padding:8px 6px;gap:6px;max-height:calc(100vh - 185px);max-height:calc(100dvh - 185px)}
+#rail{right:10px;bottom:88px;width:52px;padding:8px 6px;gap:6px;max-height:calc(100vh - 185px);max-height:calc(100dvh - 185px)}
 .rail-list{gap:6px}
 .rail-a{width:36px;height:36px}
 .rail-a .ic{width:16px;height:16px}
-#railTab{right:10px;bottom:88px;width:42px;height:42px}
+.rail-hide{width:42px;height:26px;font-size:.54rem}
+#railTab{right:10px;bottom:88px;width:38px}
 #toTop{left:12px;bottom:12px;width:44px;height:44px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -575,7 +607,7 @@ html{scroll-behavior:auto}
 #cursor{display:none}
 }
 </style>
-<noscript><style>.reveal{opacity:1;transform:none}.steps::before{transform:scaleX(1)}#pgVeil{display:none}.js-only{display:none!important}#veil{display:none}</style></noscript>
+<noscript><style>.reveal{opacity:1;transform:none}.steps::before{transform:scaleX(1)}#pgVeil{display:none}.js-only{display:none!important}#veil{display:none}#paneForm{display:block!important}#paneWa{display:none!important}.chan{display:none!important}</style></noscript>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -605,6 +637,7 @@ html{scroll-behavior:auto}
 <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-chev-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
 <symbol id="i-chev-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c7 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A16.6 16.6 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.8-7-11a7 7 0 0 1 14 0c0 5.2-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></symbol>
 <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h7" stroke-dasharray="3 3"/></symbol>
@@ -1131,7 +1164,7 @@ html{scroll-behavior:auto}
       <div class="pg-bar">
         <button class="pg-btn primary" id="pgPlay"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span id="pgPlayLabel">Play</span></button>
         <button class="pg-btn" id="pgRestart"><svg class="ic" aria-hidden="true"><use href="#i-restart"/></svg>Restart</button>
-        <button class="pg-btn" id="pgSound" aria-pressed="false"><svg class="ic" aria-hidden="true"><use id="pgSoundIcon" href="#i-mute"/></svg>Sound</button>
+        <button class="pg-btn" id="pgSound" aria-pressed="true"><svg class="ic" aria-hidden="true"><use id="pgSoundIcon" href="#i-sound"/></svg><span id="pgSoundLabel">Sound on</span></button>
         <span class="pg-hint">Lightweight by design — it pauses when you scroll away.</span>
       </div>
       <p class="pg-more">Enjoyed this? See more experiments on the <a href="https://asadjevan.github.io/projects/" target="_blank" rel="noopener">Projects page</a>.</p>
@@ -1162,7 +1195,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 10 CONTACT -->
+<!-- 10 CONTACT — WhatsApp first, form second -->
 <section class="contact" id="contact" data-spy="contact" aria-labelledby="ct-h">
   <div class="geo" aria-hidden="true">
     <svg class="lg" style="width:200px;height:200px;top:-30px;right:8%;opacity:.08"><use href="#g-dots"/></svg>
@@ -1177,25 +1210,50 @@ html{scroll-behavior:auto}
     </div>
     <div class="contact-grid">
       <div class="form-card reveal">
-        <div id="devNote" role="note"></div>
-        <form id="enquiry" novalidate>
+        <div class="chan" role="group" aria-label="Choose how to send your enquiry">
+          <button class="chan-btn wa" id="chanWa" type="button" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp message</button>
+          <button class="chan-btn" id="chanForm" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Project form</button>
+        </div>
+
+        <!-- WhatsApp composer (default) -->
+        <div id="paneWa">
+          <p class="wa-lede"><b>Fastest route.</b> Write your message below — it opens in WhatsApp, ready to send straight to the founder.</p>
           <div class="f-grid">
-            <div class="field"><label for="f-name">Full name <i>*</i></label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="e-name"><small class="err" id="e-name"></small></div>
-            <div class="field"><label for="f-email">Email address <i>*</i></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required aria-describedby="e-email"><small class="err" id="e-email"></small></div>
-            <div class="field"><label for="f-company">Company or brand name</label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="120"><small class="err"></small></div>
-            <div class="field"><label for="f-country">Country</label><input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="80"><small class="err"></small></div>
-            <div class="field"><label for="f-service">Service <i>*</i></label><select id="f-service" name="service" required aria-describedby="e-service"><option value="" selected disabled>Select a service…</option><option>Website Development</option><option>E-commerce</option><option>AI &amp; Automation</option><option>Media &amp; Content</option><option>Motion Graphics</option><option>2D Animation</option><option>2D Game Development</option><option>Digital Marketing</option><option>Growth &amp; Support</option><option>Truck Dispatching</option><option>Other</option></select><small class="err" id="e-service"></small></div>
-            <div class="field"><label for="f-budget">Project budget</label><select id="f-budget" name="budget"><option value="" selected>Prefer not to say</option><option>Under $500</option><option>$500-$1,500</option><option>$1,500-$5,000</option><option>$5,000+</option><option>Not sure yet</option></select><small class="err"></small></div>
-            <div class="field"><label for="f-timeline">Project timeline</label><select id="f-timeline" name="timeline"><option value="" selected>Flexible / discuss</option><option>ASAP</option><option>2-4 weeks</option><option>1-3 months</option><option>Flexible</option></select><small class="err"></small></div>
-            <div class="field full"><label for="f-message">Short project brief <i>*</i></label><textarea id="f-message" name="message" maxlength="2000" required aria-describedby="e-message" placeholder="What are you building, who is it for, and what does success look like?"></textarea><small class="err" id="e-message"></small></div>
-            <div class="hp" aria-hidden="true"><label for="botcheck">Leave this field empty</label><input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="field"><label for="w-name">Your name</label><input id="w-name" type="text" autocomplete="name" maxlength="80" placeholder="Optional"></div>
+            <div class="field"><label for="w-service">What is it about?</label><select id="w-service"><option>General enquiry</option><option>Website Development</option><option>E-commerce</option><option>AI &amp; Automation</option><option>Media &amp; Content</option><option>Motion Graphics</option><option>2D Animation</option><option>2D Game Development</option><option>Digital Marketing</option><option>Growth &amp; Support</option><option>Truck Dispatching</option><option>Other</option></select></div>
+            <div class="field full"><label for="w-message">Your message <i>*</i></label><textarea id="w-message" maxlength="1200" placeholder="Hi Romaannexus, I need…"></textarea><small class="err" id="w-err"></small></div>
             <div class="form-foot">
-              <div id="formStatus" role="status" aria-live="polite"></div>
-              <button class="btn" id="submitBtn" type="submit"><span class="spin" aria-hidden="true"></span><span id="submitLabel">Send Enquiry</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              <p class="fine-print">Fields marked <i style="color:var(--orange);font-style:normal">*</i> are required. By sending, you agree to our <button type="button" class="privacy-open">privacy note</button>. We only use your details to respond to your enquiry.</p>
+              <div class="wa-note" id="waNote" role="status" aria-live="polite"></div>
+              <button class="btn btn-wa" id="waSend" type="button"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <p class="wa-help">Opens WhatsApp · <span id="waNum"></span> · your text is pre-filled, you press send.</p>
+              <p class="switch-line">Need to share budgets, timelines and files? <button type="button" id="waToForm">Use the detailed project form</button>.</p>
             </div>
           </div>
-        </form>
+        </div>
+
+        <!-- Detailed form -->
+        <div id="paneForm" hidden>
+          <div id="devNote" role="note"></div>
+          <form id="enquiry" novalidate>
+            <div class="f-grid">
+              <div class="field"><label for="f-name">Full name <i>*</i></label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="e-name"><small class="err" id="e-name"></small></div>
+              <div class="field"><label for="f-email">Email address <i>*</i></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="160" required aria-describedby="e-email"><small class="err" id="e-email"></small></div>
+              <div class="field"><label for="f-company">Company or brand name</label><input id="f-company" name="company" type="text" autocomplete="organization" maxlength="120"><small class="err"></small></div>
+              <div class="field"><label for="f-country">Country</label><input id="f-country" name="country" type="text" autocomplete="country-name" maxlength="80"><small class="err"></small></div>
+              <div class="field"><label for="f-service">Service <i>*</i></label><select id="f-service" name="service" required aria-describedby="e-service"><option value="" selected disabled>Select a service…</option><option>Website Development</option><option>E-commerce</option><option>AI &amp; Automation</option><option>Media &amp; Content</option><option>Motion Graphics</option><option>2D Animation</option><option>2D Game Development</option><option>Digital Marketing</option><option>Growth &amp; Support</option><option>Truck Dispatching</option><option>Other</option></select><small class="err" id="e-service"></small></div>
+              <div class="field"><label for="f-budget">Project budget</label><select id="f-budget" name="budget"><option value="" selected>Prefer not to say</option><option>Under $500</option><option>$500-$1,500</option><option>$1,500-$5,000</option><option>$5,000+</option><option>Not sure yet</option></select><small class="err"></small></div>
+              <div class="field"><label for="f-timeline">Project timeline</label><select id="f-timeline" name="timeline"><option value="" selected>Flexible / discuss</option><option>ASAP</option><option>2-4 weeks</option><option>1-3 months</option><option>Flexible</option></select><small class="err"></small></div>
+              <div class="field full"><label for="f-message">Short project brief <i>*</i></label><textarea id="f-message" name="message" maxlength="2000" required aria-describedby="e-message" placeholder="What are you building, who is it for, and what does success look like?"></textarea><small class="err" id="e-message"></small></div>
+              <div class="hp" aria-hidden="true"><label for="botcheck">Leave this field empty</label><input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off"></div>
+              <div class="form-foot">
+                <div id="formStatus" role="status" aria-live="polite"></div>
+                <button class="btn" id="submitBtn" type="submit"><span class="spin" aria-hidden="true"></span><span id="submitLabel">Send Enquiry</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                <p class="fine-print">Fields marked <i style="color:var(--orange);font-style:normal">*</i> are required. By sending, you agree to our <button type="button" class="privacy-open">privacy note</button>. We only use your details to respond to your enquiry.</p>
+                <p class="switch-line">In a hurry? <button type="button" id="formToWa">Send a quick WhatsApp message instead</button>.</p>
+              </div>
+            </div>
+          </form>
+        </div>
       </div>
       <aside class="contact-side reveal" style="--d:.12s">
         <div class="c-card">
@@ -1211,7 +1269,7 @@ html{scroll-behavior:auto}
         <div class="c-card">
           <h3>What happens next</h3>
           <ul class="next-list">
-            <li><i>1</i>We read your brief personally — the founder sees every enquiry.</li>
+            <li><i>1</i>We read your message personally — the founder sees every enquiry.</li>
             <li><i>2</i>We reply with questions or a practical plan for your project.</li>
             <li><i>3</i>We agree scope, timeline and terms in writing before any work starts.</li>
           </ul>
@@ -1222,7 +1280,7 @@ html{scroll-behavior:auto}
         </div>
         <div class="c-card" style="border-left:4px solid var(--orange)">
           <h3>Prefer dispatching talk?</h3>
-          <p style="font-size:.88rem">Select <b>Truck Dispatching</b> in the form and tell us about your trucks, lanes and operating preferences. We'll respond with practical next steps — no inflated promises.</p>
+          <p style="font-size:.88rem">Choose <b>Truck Dispatching</b> and tell us about your trucks, lanes and operating preferences. We'll respond with practical next steps — no inflated promises.</p>
         </div>
       </aside>
     </div>
@@ -1271,12 +1329,12 @@ html{scroll-behavior:auto}
   </div>
 </footer>
 
-<!-- right-side quick-links rail: straight column, always visible, hide/show remembered -->
+<!-- right rail: visible column + labelled Hide / Links buttons -->
 <div id="rail" class="js-only" role="navigation" aria-label="Quick contact and social links">
   <div class="rail-list" id="railList"></div>
-  <button class="rail-hide" id="railHide" aria-label="Hide quick links" title="Hide links"><svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></button>
+  <button class="rail-hide" id="railHide" aria-label="Hide quick links"><svg class="ic" aria-hidden="true"><use href="#i-eye-off"/></svg>HIDE</button>
 </div>
-<button id="railTab" class="js-only" aria-label="Show quick links" title="Show links" hidden><svg class="ic" aria-hidden="true"><use href="#i-chev-up"/></svg></button>
+<button id="railTab" class="js-only" aria-label="Show quick links" hidden><svg class="ic" aria-hidden="true"><use href="#i-chev-up"/></svg><span>LINKS</span></button>
 <button id="toTop" class="js-only" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
 
 <!-- privacy dialog -->
@@ -1284,15 +1342,15 @@ html{scroll-behavior:auto}
   <div class="pv-head"><h3 id="pv-h">Privacy note</h3><button class="pv-close" id="privacyClose" aria-label="Close privacy note"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <div class="pv-body">
     <p>This is a plain-language summary of how this website handles data. It is not legal advice.</p>
-    <h4>What we collect</h4><p>Only what you type into the enquiry form: name, email, company, country, selected service, budget, timeline and your project brief. Nothing more is required.</p>
+    <h4>What we collect</h4><p>Only what you type into the enquiry form: name, email, company, country, selected service, budget, timeline and your project brief. WhatsApp messages go through WhatsApp under its own terms.</p>
     <h4>Why we collect it</h4><p>To respond to your enquiry and keep a record of the conversation. We do not sell your data or use it for unrelated marketing.</p>
-    <h4>Services that process data</h4><p>Enquiries are emailed to us via Web3Forms and stored in a Supabase database with restricted access. Microsoft Clarity helps us understand aggregate page usage. Tawk.to powers live chat if you choose to use it. Each provider processes data under its own privacy terms.</p>
-    <h4>Retention &amp; your choices</h4><p>We keep enquiry records only as long as needed to respond and maintain our business records. You can ask us to delete your enquiry at any time by contacting us through the form or live chat.</p>
-    <h4>Contact</h4><p>Questions about privacy? Write to romaannexus@gmail.com or send a message through the enquiry form — it reaches the founder directly.</p>
+    <h4>Services that process data</h4><p>Form enquiries are emailed via Web3Forms and stored in a Supabase database with restricted access. Microsoft Clarity helps us understand aggregate page usage. Tawk.to powers live chat if you choose to use it.</p>
+    <h4>Retention &amp; your choices</h4><p>We keep enquiry records only as long as needed to respond and maintain our business records. You can ask us to delete your enquiry at any time.</p>
+    <h4>Contact</h4><p>Questions about privacy? Write to romaannexus@gmail.com or message us through the form — it reaches the founder directly.</p>
   </div>
 </dialog>
 
-<!-- contact choice popup: WhatsApp first, then form, then email -->
+<!-- contact choice popup -->
 <dialog id="talk" aria-labelledby="tk-h">
   <button class="talk-x" id="talkClose" aria-label="Close"><svg class="ic" style="width:16px;height:16px" aria-hidden="true"><use href="#i-close"/></svg></button>
   <div class="talk-head"><h3 id="tk-h">Let's talk.</h3><p>Choose what suits you — the founder replies personally.</p></div>
@@ -1325,10 +1383,10 @@ var CONFIG = {
   projectsUrl: 'https://asadjevan.github.io/projects/',
   founderSite: 'https://asadjevan.online',
   email: 'romaannexus@gmail.com',
-  whatsapp: '923164630733',          // 0316 4630733 → +92 316 4630733
+  whatsapp: '923164630733',
   whatsappDisplay: '+92 316 4630733',
   supabaseUrl: '',                   // [ADD SUPABASE PROJECT URL] Dashboard → Settings → Data API
-  supabaseKey: 'sb_publishable_i4QqTIUMFlFNO_lBBI4cow_hI4CAu6f', // publishable ONLY
+  supabaseKey: 'sb_publishable_i4QqTIUMFlFNO_lBBI4cow_hI4CAu6f', // publishable ONLY — never a secret key
   web3formsKey: '0e451b21-a627-46e4-b2f4-d8e9bb15c756',
   socials: {
     instagram: 'https://www.instagram.com/romaannexus/',
@@ -1346,16 +1404,26 @@ var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var DEV = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]dev(=1)?(&|$)/.test(location.search);
 var SB_READY = /^https:\/\/[a-z0-9.-]+\.supabase\.(co|in)$/i.test(CONFIG.supabaseUrl);
 var WA_READY = /^\d{8,15}$/.test(CONFIG.whatsapp);
-var WA_URL = WA_READY ? 'https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent('Hello Romaannexus, I would like to discuss a project.') : '';
+var WA_BASE = 'https://wa.me/'+CONFIG.whatsapp;
+var WA_URL = WA_READY ? WA_BASE+'?text='+encodeURIComponent('Hello Romaannexus, I would like to discuss a project.') : '';
 var loadedAt = Date.now();
 
 $('#year').textContent = new Date().getFullYear();
+if(WA_READY) $('#waNum').textContent = CONFIG.whatsappDisplay;
 
-/* favicon: if the real 192px icon is missing, drop those links so the RN badge shows (never blank) */
+/* ============ favicon: pin the first real file (17 preferred, then 1); RN badge never blank ============ */
 (function(){
-  var t=new Image();
-  t.onerror=function(){ $$('link[data-real-icon]').forEach(function(l){ l.remove(); }); };
-  t.src='17.png';
+  var cands=['17.png','17.jpeg','17.jpg','17.webp','1.png','1.jpeg','1.jpg',
+             'romaannexus-site/17.png','romaannexus-site/17.jpeg','images/17.png','images/17.jpeg'];
+  var i=0, t=new Image();
+  function pin(){
+    $$('link[data-icon-cand]').forEach(function(l){ l.remove(); });
+    var a=document.createElement('link'); a.rel='icon'; a.sizes='192x192'; a.href=cands[i]; document.head.appendChild(a);
+    var b=document.createElement('link'); b.rel='apple-touch-icon'; b.href=cands[i]; document.head.appendChild(b);
+  }
+  t.onload=pin;
+  t.onerror=function(){ i++; if(i<cands.length){ t.src=cands[i]; } else { $$('link[data-icon-cand]').forEach(function(l){ l.remove(); }); } };
+  t.src=cands[0];
 })();
 
 /* ============ smart image loader — every extension & folder ============ */
@@ -1498,9 +1566,23 @@ window.addEventListener('resize', function(){
   var open=$('.faq-item.open .faq-a'); if(open) open.style.maxHeight=open.scrollHeight+'px';
 });
 
-/* ============ service preselect (direct to form) ============ */
+/* ============ contact channel switch: WhatsApp default, form optional ============ */
+var chanWa=$('#chanWa'), chanForm=$('#chanForm'), paneWa=$('#paneWa'), paneForm=$('#paneForm');
 var serviceSelect=$('#f-service');
+function setChan(mode){
+  var wa = mode==='wa';
+  chanWa.setAttribute('aria-pressed', String(wa));
+  chanForm.setAttribute('aria-pressed', String(!wa));
+  paneWa.hidden = !wa;
+  paneForm.hidden = wa;
+}
+chanWa.addEventListener('click', function(){ setChan('wa'); });
+chanForm.addEventListener('click', function(){ setChan('form'); });
+$('#waToForm').addEventListener('click', function(){ setChan('form'); setTimeout(function(){ $('#f-name').focus({preventScroll:true}); },60); });
+$('#formToWa').addEventListener('click', function(){ setChan('wa'); setTimeout(function(){ $('#w-message').focus({preventScroll:true}); },60); });
+
 function goForm(service){
+  setChan('form');
   if(service){ serviceSelect.value=service; serviceSelect.classList.add('flash'); setTimeout(function(){ serviceSelect.classList.remove('flash'); },1600); }
   location.hash='#contact';
   setTimeout(function(){ $('#f-name').focus({preventScroll:true}); }, 450);
@@ -1510,6 +1592,23 @@ $$('[data-service]').forEach(function(el){
     e.preventDefault();
     goForm(el.getAttribute('data-service'));
   });
+});
+
+/* WhatsApp composer */
+var wMsg=$('#w-message'), wErr=$('#w-err'), waNote=$('#waNote');
+$('#waSend').addEventListener('click', function(){
+  var msg=wMsg.value.replace(/[\u0000-\u001F\u007F]/g,' ').trim();
+  if(msg.length<5){
+    wErr.textContent='Please write a short message (at least 5 characters).';
+    wMsg.setAttribute('aria-invalid','true'); wMsg.focus(); return;
+  }
+  wErr.textContent=''; wMsg.removeAttribute('aria-invalid');
+  var name=$('#w-name').value.trim();
+  var svc=$('#w-service').value;
+  var text='Hello Romaannexus!'+(name?' I am '+name+'.':'')+('\nTopic: '+svc)+'\n\n'+msg;
+  window.open(WA_BASE+'?text='+encodeURIComponent(text), '_blank', 'noopener');
+  waNote.textContent='WhatsApp opened with your message ready — press send there and we will reply personally.';
+  waNote.classList.add('show');
 });
 
 /* ============ socials renderer ============ */
@@ -1547,7 +1646,7 @@ function openChat(){
 }
 $('#chatOpen').addEventListener('click', openChat);
 
-/* ============ right rail: straight visible column + hide/show memory ============ */
+/* ============ right rail + labelled hide / show ============ */
 var rail=$('#rail'), railList=$('#railList'), railHide=$('#railHide'), railTab=$('#railTab');
 (function buildRail(){
   function item(href,label,icon,cls,ext){
@@ -1604,7 +1703,7 @@ dlg.addEventListener('click', function(e){ if(e.target===dlg && dlg.close) dlg.c
 if(DEV && !SB_READY){
   var dn=$('#devNote');
   dn.style.display='block';
-  dn.innerHTML='<b>Development configuration notice</b><br>• Supabase project URL (CONFIG.supabaseUrl) is not set — enquiries are email-only until you add it and run the SQL at the bottom of this file.';
+  dn.innerHTML='<b>Development configuration notice</b><br>• Supabase project URL (CONFIG.supabaseUrl) is not set — form enquiries are email-only until you add it and run the SQL at the bottom of this file. WhatsApp sending works regardless.';
 }
 
 /* ============ contact form ============ */
@@ -1711,10 +1810,10 @@ form.addEventListener('submit', function(e){
   cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
   var stage=$('#pgStage'), veilEl=$('#pgVeil'), msgEl=$('#pgMsg');
   var scoreEl=$('#pgScore'), bestEl=$('#pgBest');
-  var playBtn=$('#pgPlay'), playLabel=$('#pgPlayLabel'), restartBtn=$('#pgRestart'), soundBtn=$('#pgSound'), soundIcon=$('#pgSoundIcon');
+  var playBtn=$('#pgPlay'), playLabel=$('#pgPlayLabel'), restartBtn=$('#pgRestart'), soundBtn=$('#pgSound'), soundIcon=$('#pgSoundIcon'), soundLabel=$('#pgSoundLabel');
   var mode='idle', score=0, best=0, raf=null, last=0, orbT=0, rockT=0;
   var ship={x:W/2,y:H/2,vx:0,vy:0,a:0};
-  var orbs=[], rocks=[], parts=[], keys={}, pointer=null, soundOn=false, actx=null;
+  var orbs=[], rocks=[], parts=[], keys={}, pointer=null, soundOn=true, actx=null;
   try{ best=parseInt(localStorage.getItem('rx-best')||'0',10)||0; }catch(e){}
   bestEl.textContent=best;
 
@@ -1722,6 +1821,7 @@ form.addEventListener('submit', function(e){
     if(!soundOn) return;
     try{
       if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+      if(actx.state==='suspended') actx.resume();
       var o=actx.createOscillator(), g=actx.createGain();
       o.type='square'; o.frequency.value=f;
       g.gain.setValueAtTime(.05,actx.currentTime);
@@ -1744,6 +1844,7 @@ form.addEventListener('submit', function(e){
     last=performance.now();
     if(!raf) raf=requestAnimationFrame(loop);
     stage.focus({preventScroll:true});
+    beep(660,.06);
   }
   function pause(m){ if(mode!=='play')return; mode='pause'; playLabel.textContent='Play'; showVeil(m||'Paused.'); }
   function over(){
@@ -1832,6 +1933,7 @@ form.addEventListener('submit', function(e){
     soundOn=!soundOn;
     soundBtn.setAttribute('aria-pressed', String(soundOn));
     soundIcon.setAttribute('href', soundOn?'#i-sound':'#i-mute');
+    soundLabel.textContent = soundOn?'Sound on':'Sound off';
     if(soundOn) beep(660,.08);
   });
   stage.addEventListener('keydown', function(e){
@@ -1908,18 +2010,18 @@ create policy "anon_insert_enquiries"
 -- No SELECT/UPDATE/DELETE policies for anon → visitors can never read
 -- or modify enquiries. Manage rows via Table Editor (service role).
 -- Frontend spam controls: honeypot, time-trap, 45s cooldown, whitelists.
-
 -- CONNECT: paste Project URL (Settings → Data API) into CONFIG.supabaseUrl.
 
-GOOGLE SEARCH LOGO:
-• Keep 17.png (192x192) at the site root next to index.html.
-• Replace YOUR-DOMAIN.example in JSON-LD logo/image + canonical with your
-  real domain AFTER deploy — Google needs absolute, crawlable URLs.
-• The RN data-URI favicon guarantees the tab icon is never blank.
+SEARCH / TAB LOGO (romaannexus.online):
+• Keep your 192x192 file as 17.png (or 17.jpeg) beside index.html.
+  The head declares every likely path; JS pins the first that loads.
+• JSON-LD logo/image now point at https://romaannexus.online/17.* so
+  Google can attach the real mark to search results after recrawl.
+• RN data-URI favicon remains the never-blank last resort.
 
-ASSET MAP (your numbering, extensions auto-detected):
+ASSET MAP (extensions auto-detected):
 1 square RN logo · 3 wide RN logo (footer) · 2 RN banner (share + vision)
-17 search/favicon icon · 19 FOUNDER PORTRAIT (About)
+17 search/favicon icon (192x192) · 19 founder portrait (About)
 6 hero · 7/8/12/16 work · 9/10 dispatch · 11/14/15 studio strip · 13 founder desk
 4 & 5 spare brand banners.
 =====================================================================
