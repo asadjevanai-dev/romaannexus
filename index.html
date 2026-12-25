@@ -19,20 +19,18 @@
 <meta name="twitter:title" content="Romaannexus — Independent Digital Studio">
 <meta name="twitter:description" content="Websites that sell. Stories that stay. Pakistan → Worldwide.">
 <meta name="twitter:image" content="https://romaannexus.online/2.jpeg">
-<!-- Tab / search icon: every likely path of the 192x192 mark (17) is declared so browsers and Google find a real file; the RN badge is the never-blank last resort. JS pins the verified file. -->
+<!-- Real 192x192 mark first (absolute URL so Google can crawl it); RN badge last as never-blank browser fallback. JS pins the verified local file for the tab. -->
+<link rel="icon" type="image/png" sizes="192x192" href="https://romaannexus.online/17.png" data-icon-real>
+<link rel="icon" type="image/jpeg" sizes="192x192" href="https://romaannexus.online/17.jpeg" data-icon-real>
+<link rel="icon" type="image/jpeg" sizes="192x192" href="https://romaannexus.online/17.jpg" data-icon-real>
+<link rel="shortcut icon" href="https://romaannexus.online/17.png" data-icon-real>
+<link rel="apple-touch-icon" href="https://romaannexus.online/17.png" data-icon-real>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5B41'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F7F4EE' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E">
-<link rel="icon" type="image/png" sizes="192x192" href="17.png" data-icon-cand>
-<link rel="icon" type="image/jpeg" sizes="192x192" href="17.jpeg" data-icon-cand>
-<link rel="icon" type="image/jpeg" sizes="192x192" href="17.jpg" data-icon-cand>
-<link rel="icon" type="image/webp" sizes="192x192" href="17.webp" data-icon-cand>
-<link rel="icon" type="image/png" sizes="192x192" href="1.png" data-icon-cand>
-<link rel="icon" type="image/jpeg" sizes="192x192" href="1.jpeg" data-icon-cand>
-<link rel="apple-touch-icon" href="17.png" data-icon-cand>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Romaannexus","url":"https://romaannexus.online/","logo":["https://romaannexus.online/17.png","https://romaannexus.online/17.jpeg","https://romaannexus.online/17.jpg","https://romaannexus.online/1.jpeg"],"image":["https://romaannexus.online/17.png","https://romaannexus.online/17.jpeg"],"email":"romaannexus@gmail.com","slogan":"Websites that sell. Stories that stay.","description":"Founder-led digital studio building websites, e-commerce, AI tools, media and creative projects, with truck dispatching services.","founder":{"@type":"Person","name":"Asadjevan","url":"https://asadjevan.online"},"areaServed":"Worldwide","address":{"@type":"PostalAddress","addressCountry":"PK"},"sameAs":["https://www.instagram.com/romaannexus/","https://www.facebook.com/profile.php?id=61578302042169","https://www.youtube.com/channel/UCdIW2E58c8Rss_DksgxfXog","https://www.tiktok.com/@romaannexus","https://x.com/Romaannexus","https://github.com/romaannexus"],"knowsAbout":["Web development","E-commerce","AI automation","Media production","Motion graphics","2D game development","Truck dispatching"]}
+{"@context":"https://schema.org","@type":"Organization","name":"Romaannexus","url":"https://romaannexus.online/","logo":"https://romaannexus.online/17.png","image":"https://romaannexus.online/17.png","email":"romaannexus@gmail.com","slogan":"Websites that sell. Stories that stay.","description":"Founder-led digital studio building websites, e-commerce, AI tools, media and creative projects, with truck dispatching services.","founder":{"@type":"Person","name":"Asadjevan","url":"https://asadjevan.online"},"areaServed":"Worldwide","address":{"@type":"PostalAddress","addressCountry":"PK"},"sameAs":["https://www.instagram.com/romaannexus/","https://www.facebook.com/profile.php?id=61578302042169","https://www.youtube.com/channel/UCdIW2E58c8Rss_DksgxfXog","https://www.tiktok.com/@romaannexus","https://x.com/Romaannexus","https://github.com/romaannexus"],"knowsAbout":["Web development","E-commerce","AI automation","Media production","Motion graphics","2D game development","Truck dispatching"]}
 </script>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -485,28 +483,30 @@ footer h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:#7
 .ft-bottom .socials a{background:transparent;border-color:rgba(237,233,223,.2);color:#B9C4BA;box-shadow:none}
 .ft-bottom .socials a:hover{background:#7FC8A4;border-color:#7FC8A4;color:var(--deep)}
 .ft-credit{font-family:var(--serif);font-style:italic;color:#8FA095}
-/* right rail — one element visible at a time: column OR show-tab */
-#rail{position:fixed;right:12px;bottom:96px;z-index:941;width:58px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;background:rgba(253,251,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh2);max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px)}
-.rail-list{display:flex;flex-direction:column;gap:8px;overflow-y:auto;padding:2px;scrollbar-width:thin;scrollbar-color:var(--green) transparent}
+/* plus toggle + links column above it (right side, clear of chat bubble) */
+#railFab{position:fixed;right:12px;bottom:96px;z-index:942;width:54px;height:54px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;box-shadow:var(--sh2);transition:transform .3s,background .3s}
+#railFab:hover{transform:scale(1.07);background:var(--green2)}
+#railFab .ic{width:22px;height:22px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+#railFab[aria-expanded="true"]{background:var(--orange)}
+#railFab[aria-expanded="true"] .ic{transform:rotate(45deg)}
+#railFab .fab-tip{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;background:var(--ink);color:var(--paper);font-size:.7rem;font-weight:700;padding:6px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--sh1)}
+#railFab:hover .fab-tip,#railFab:focus-visible .fab-tip{opacity:1}
+@media (pointer:coarse){#railFab .fab-tip{display:none}}
+#rail{position:fixed;right:15px;bottom:160px;z-index:941;width:48px;display:flex;flex-direction:column;align-items:center;padding:8px 6px;background:rgba(253,251,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh2);max-height:calc(100vh - 260px);max-height:calc(100dvh - 260px);opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transform-origin:bottom center;transition:opacity .3s,transform .3s,visibility .3s}
+#rail.open{opacity:1;visibility:visible;transform:none}
+.rail-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;padding:2px;scrollbar-width:thin;scrollbar-color:var(--green) transparent}
 .rail-list::-webkit-scrollbar{width:4px}
 .rail-list::-webkit-scrollbar-track{background:transparent}
 .rail-list::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px;border:0}
 .rail-list::-webkit-scrollbar-thumb:hover{background:var(--orange)}
-.rail-a{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--green);box-shadow:var(--sh1);transition:transform .2s,background .2s,color .2s;flex:none}
-.rail-a:hover{transform:scale(1.08);background:var(--green);border-color:var(--green);color:var(--paper)}
+.rail-a{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--green);box-shadow:var(--sh1);transition:transform .2s,background .2s,color .2s;flex:none}
+.rail-a:hover{transform:scale(1.1);background:var(--green);border-color:var(--green);color:var(--paper)}
 .rail-a.wa{background:var(--wa);border-color:var(--wa);color:#fff}
 .rail-a.wa:hover{background:var(--wa2)}
-.rail-a .ic{width:18px;height:18px}
+.rail-a .ic{width:17px;height:17px}
 .rail-a .tip{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;background:var(--ink);color:var(--paper);font-size:.7rem;font-weight:700;padding:6px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--sh1)}
 .rail-a:hover .tip,.rail-a:focus-visible .tip{opacity:1}
 @media (pointer:coarse){.rail-a .tip{display:none}}
-.rail-hide{width:46px;height:28px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:4px;font-size:.58rem;font-weight:800;letter-spacing:.06em;flex:none;transition:.2s}
-.rail-hide:hover{background:var(--orange);border-color:var(--orange);color:#fff}
-.rail-hide .ic{width:12px;height:12px}
-#railTab{position:fixed;right:12px;bottom:96px;z-index:941;width:42px;padding:12px 0;border-radius:999px;background:var(--green);color:var(--paper);display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:var(--sh2);transition:transform .25s,background .25s}
-#railTab:hover{transform:scale(1.06);background:var(--green2)}
-#railTab .ic{width:16px;height:16px}
-#railTab span{writing-mode:vertical-rl;font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.22em}
 #toTop{position:fixed;left:16px;bottom:16px;z-index:940;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;opacity:0;visibility:hidden;translate:0 12px;transition:.35s;box-shadow:var(--sh2)}
 #toTop.show{opacity:1;visibility:visible;translate:0 0}
 #toTop:hover{background:var(--orange)}
@@ -583,13 +583,10 @@ dialog::backdrop{background:rgba(15,36,28,.55);backdrop-filter:blur(3px)}
 .ft-grid{grid-template-columns:1fr}
 .pg-hint{margin-left:0;width:100%}
 .chan{grid-template-columns:1fr}
-#rail{right:10px;bottom:88px;width:50px;padding:8px 6px;gap:6px;max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px)}
-.rail-list{gap:6px}
+#railFab{right:10px;bottom:88px;width:50px;height:50px}
+#rail{right:13px;bottom:148px;width:44px;max-height:calc(100vh - 240px);max-height:calc(100dvh - 240px)}
 .rail-a{width:34px;height:34px}
 .rail-a .ic{width:15px;height:15px}
-.rail-hide{width:40px;height:24px;font-size:.52rem}
-#railTab{right:10px;bottom:88px;width:36px;padding:10px 0}
-#railTab span{font-size:.54rem}
 }
 @media (min-width:721px){.hero-chips-m{display:none}}
 @media (max-width:430px){
@@ -636,10 +633,7 @@ html{scroll-behavior:auto}
 <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-chev-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
-<symbol id="i-chev-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
-<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c7 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A16.6 16.6 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.8-7-11a7 7 0 0 1 14 0c0 5.2-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></symbol>
 <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h7" stroke-dasharray="3 3"/></symbol>
@@ -1331,12 +1325,11 @@ html{scroll-behavior:auto}
   </div>
 </footer>
 
-<!-- right rail: column OR show-tab, never both -->
+<!-- plus toggle: click shows all links above, click again hides -->
+<button id="railFab" class="js-only" aria-label="Show all links" aria-expanded="false" aria-controls="rail"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="fab-tip">Links</span></button>
 <div id="rail" class="js-only" role="navigation" aria-label="Quick contact and social links">
   <div class="rail-list" id="railList"></div>
-  <button class="rail-hide" id="railHide" aria-label="Hide quick links"><svg class="ic" aria-hidden="true"><use href="#i-eye-off"/></svg>HIDE</button>
 </div>
-<button id="railTab" class="js-only" aria-label="Show quick links" hidden><svg class="ic" aria-hidden="true"><use href="#i-chev-up"/></svg><span>LINKS</span></button>
 <button id="toTop" class="js-only" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
 
 <!-- privacy dialog -->
@@ -1413,18 +1406,18 @@ var loadedAt = Date.now();
 $('#year').textContent = new Date().getFullYear();
 if(WA_READY) $('#waNum').textContent = CONFIG.whatsappDisplay;
 
-/* ============ favicon: pin the first real file (17 preferred, then 1); RN badge never blank ============ */
+/* ============ favicon: pin the first real local file (17 preferred, then 1); RN badge never blank ============ */
 (function(){
   var cands=['17.png','17.jpeg','17.jpg','17.webp','1.png','1.jpeg','1.jpg',
              'romaannexus-site/17.png','romaannexus-site/17.jpeg','images/17.png','images/17.jpeg'];
   var i=0, t=new Image();
   function pin(){
-    $$('link[data-icon-cand]').forEach(function(l){ l.remove(); });
+    $$('link[data-icon-real]').forEach(function(l){ l.remove(); });
     var a=document.createElement('link'); a.rel='icon'; a.sizes='192x192'; a.href=cands[i]; document.head.appendChild(a);
     var b=document.createElement('link'); b.rel='apple-touch-icon'; b.href=cands[i]; document.head.appendChild(b);
   }
   t.onload=pin;
-  t.onerror=function(){ i++; if(i<cands.length){ t.src=cands[i]; } else { $$('link[data-icon-cand]').forEach(function(l){ l.remove(); }); } };
+  t.onerror=function(){ i++; if(i<cands.length){ t.src=cands[i]; } };
   t.src=cands[0];
 })();
 
@@ -1648,8 +1641,8 @@ function openChat(){
 }
 $('#chatOpen').addEventListener('click', openChat);
 
-/* ============ right rail: exactly one of column / show-tab visible ============ */
-var rail=$('#rail'), railList=$('#railList'), railHide=$('#railHide'), railTab=$('#railTab');
+/* ============ plus toggle + links column ============ */
+var railFab=$('#railFab'), rail=$('#rail'), railList=$('#railList');
 (function buildRail(){
   function item(href,label,icon,cls,ext){
     return '<a class="rail-a'+(cls?' '+cls:'')+'" href="'+href+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+' aria-label="'+label+'"><svg class="ic" aria-hidden="true"><use href="#'+icon+'"/></svg><span class="tip">'+label+'</span></a>';
@@ -1665,19 +1658,22 @@ var rail=$('#rail'), railList=$('#railList'), railHide=$('#railHide'), railTab=$
   html+=item(CONFIG.projectsUrl,'Projects','i-grid','',true);
   html+=item(CONFIG.founderSite,'Founder site','i-user','',true);
   railList.innerHTML=html;
-  $('#railChat').addEventListener('click', openChat);
+  $('#railChat').addEventListener('click', function(){ setRail(false); openChat(); });
 })();
-function setRail(hidden){
-  rail.hidden=hidden;
-  railTab.hidden=!hidden;
-  try{ localStorage.setItem('rx-rail', hidden?'0':'1'); }catch(e){}
+function setRail(open){
+  rail.classList.toggle('open', open);
+  railFab.setAttribute('aria-expanded', String(open));
+  railFab.setAttribute('aria-label', open?'Hide all links':'Show all links');
+  try{ localStorage.setItem('rx-rail', open?'1':'0'); }catch(e){}
 }
-railHide.addEventListener('click', function(){ setRail(true); railTab.focus(); });
-railTab.addEventListener('click', function(){ setRail(false); railHide.focus(); });
+railFab.addEventListener('click', function(){ setRail(!rail.classList.contains('open')); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && rail.classList.contains('open')) setRail(false); });
+document.addEventListener('click', function(e){
+  if(rail.classList.contains('open') && !rail.contains(e.target) && !railFab.contains(e.target)) setRail(false);
+});
 (function(){
   var saved=null; try{ saved=localStorage.getItem('rx-rail'); }catch(e){}
-  var startHidden = saved!==null ? saved==='0' : window.matchMedia('(max-width:720px)').matches;
-  setRail(startHidden);
+  setRail(saved==='1');
 })();
 
 /* ============ contact choice popup ============ */
@@ -2017,17 +2013,18 @@ create policy "anon_insert_enquiries"
 -- CONNECT: paste Project URL (Settings → Data API) into CONFIG.supabaseUrl.
 
 SEARCH / TAB LOGO (romaannexus.online):
-• Keep the 192x192 mark as 17.png (or 17.jpeg) beside index.html.
-  The head declares every likely path; JS pins the first that loads.
-• JSON-LD logo/image point at https://romaannexus.online/17.* so Google
-  can attach the real mark to search results after recrawl.
-• RN data-URI favicon remains the never-blank last resort.
+• Keep the 192x192 mark as 17.png (or 17.jpeg) at the site root beside
+  index.html. Head declares absolute https://romaannexus.online/17.*
+  icon links + JSON-LD logo so Google can crawl and attach the mark.
+• Google refreshes search favicons on recrawl — request indexing of the
+  homepage in Search Console after deploying to speed this up.
+• RN data-URI icon remains the never-blank browser fallback.
 
 ASSET MAP (extensions auto-detected):
-1 square RN logo · 3 wide RN logo (footer) · 2 RN banner (share + vision)
-17 search/favicon icon (192x192) · 19 founder portrait (About)
-6 hero · 7/8/12/16 work · 9/10 dispatch · 11/14/15 studio strip · 13 founder desk
-4 & 5 spare brand banners.
+1 square RN logo (header/menu/loader) · 3 wide RN logo (footer)
+2 RN banner (share + vision) · 17 search/favicon icon (192x192)
+19 founder portrait (About) · 6 hero · 7/8/12/16 work · 9/10 dispatch
+11/14/15 studio strip · 13 founder desk · 4 & 5 spare brand banners.
 =====================================================================
 -->
 </body>
