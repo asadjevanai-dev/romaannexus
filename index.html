@@ -18,9 +18,10 @@
 <meta name="twitter:title" content="Romaannexus — Independent Digital Studio">
 <meta name="twitter:description" content="Websites that sell. Stories that stay. Pakistan → Worldwide.">
 <meta name="twitter:image" content="2.jpeg">
-<!-- Favicon: RN fallback first (never blank); JS swaps in your 192x192 file 17 when found -->
-<link id="favicon" rel="icon" sizes="192x192" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5B41'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F7F4EE' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E">
-<link id="appleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5B41'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F7F4EE' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E">
+<!-- Search / tab logo: real 192x192 file first (crawlable by Google), RN badge fallback so it is never blank -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5B41'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F7F4EE' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="17.png" data-real-icon>
+<link rel="apple-touch-icon" href="17.png" data-real-icon>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
@@ -195,10 +196,9 @@ body.lock{overflow:hidden}
 .about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,72px);align-items:start}
 .about-media{position:relative}
 .about-fig{aspect-ratio:4/5}
-.brand-plate{background:var(--card)}
-.brand-plate img{object-fit:contain;padding:16%;transform:none}
-.brand-plate:hover img{transform:scale(1.03)}
-.about-fig::after{content:"";position:absolute;inset:14px;border:1px solid var(--line);border-radius:10px;pointer-events:none}
+.portrait img{object-position:50% 18%;transform:scale(1.02)}
+.portrait:hover img{transform:scale(1.06)}
+.about-fig::after{content:"";position:absolute;inset:14px;border:1px solid rgba(247,244,238,.45);border-radius:10px;pointer-events:none}
 .about-desk{position:absolute;width:52%;aspect-ratio:4/3;right:-14%;bottom:-34px;border:5px solid var(--paper);z-index:2;box-shadow:var(--sh3)}
 .about-name{margin-top:48px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .about-name b{font-family:var(--disp);font-size:1.05rem}
@@ -458,31 +458,27 @@ footer h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:#7
 .ft-bottom .socials a{background:transparent;border-color:rgba(237,233,223,.2);color:#B9C4BA;box-shadow:none}
 .ft-bottom .socials a:hover{background:#7FC8A4;border-color:#7FC8A4;color:var(--deep)}
 .ft-credit{font-family:var(--serif);font-style:italic;color:#8FA095}
-/* floating connect — RIGHT side, above the Tawk chat bubble */
-#cxFab{position:fixed;right:18px;bottom:84px;z-index:941;width:54px;height:54px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;box-shadow:var(--sh2);transition:transform .3s,background .3s}
-#cxFab:hover{transform:translateY(-3px) scale(1.05);background:var(--green2)}
-#cxFab .ic{width:22px;height:22px;transition:transform .35s}
-#cxFab[aria-expanded="true"] .ic{transform:rotate(135deg)}
-#cxPanel{position:fixed;right:18px;bottom:148px;z-index:941;width:min(300px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh3);padding:16px;opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transform-origin:bottom right;transition:opacity .3s,transform .3s,visibility .3s}
-#cxPanel.open{opacity:1;visibility:visible;transform:none}
-.cx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.cx-head b{font-family:var(--disp);font-size:.95rem}
-.cx-head small{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;color:var(--mut)}
-.cx-close{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;background:var(--paper)}
-.cx-close .ic{width:15px;height:15px}
-.cx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}
-.cx-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;border-radius:10px;transition:transform .2s}
-.cx-item:hover{transform:translateY(-3px)}
-.cx-item .cx-ic{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--green);box-shadow:var(--sh1);transition:.25s}
-.cx-item:hover .cx-ic{background:var(--green);border-color:var(--green);color:var(--paper)}
-.cx-item.wa .cx-ic{background:#1FA855;border-color:#1FA855;color:#fff}
-.cx-item.wa:hover .cx-ic{background:#178A45}
-.cx-item .ic{width:19px;height:19px}
-.cx-item span{font-size:.6rem;font-weight:700;color:var(--mut);letter-spacing:.02em;text-align:center;line-height:1.2}
-#toTop{position:fixed;right:18px;bottom:148px;z-index:940;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;opacity:0;visibility:hidden;translate:0 12px;transition:.35s;box-shadow:var(--sh2)}
+/* right-side quick-links rail — always visible, user can hide */
+#rail{position:fixed;right:12px;bottom:96px;z-index:941;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px;background:rgba(253,251,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh2);max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px)}
+.rail-list{display:flex;flex-direction:column;gap:8px;overflow-y:auto;scrollbar-width:none;padding:2px}
+.rail-list::-webkit-scrollbar{display:none}
+.rail-a{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--green);box-shadow:var(--sh1);transition:transform .2s,background .2s,color .2s;flex:none}
+.rail-a:hover{transform:scale(1.08);background:var(--green);border-color:var(--green);color:var(--paper)}
+.rail-a.wa{background:#1FA855;border-color:#1FA855;color:#fff}
+.rail-a.wa:hover{background:#178A45}
+.rail-a .ic{width:18px;height:18px}
+.rail-a .tip{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;background:var(--ink);color:var(--paper);font-size:.7rem;font-weight:700;padding:6px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--sh1)}
+.rail-a:hover .tip,.rail-a:focus-visible .tip{opacity:1}
+@media (pointer:coarse){.rail-a .tip{display:none}}
+.rail-hide{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--mut);display:grid;place-items:center;flex:none;transition:.2s}
+.rail-hide:hover{background:var(--paper2);color:var(--ink)}
+.rail-hide .ic{width:15px;height:15px}
+#railTab{position:fixed;right:12px;bottom:96px;z-index:941;width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;box-shadow:var(--sh2);transition:transform .25s,background .25s}
+#railTab:hover{transform:scale(1.07);background:var(--green2)}
+#railTab .ic{width:19px;height:19px}
+#toTop{position:fixed;left:16px;bottom:16px;z-index:940;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;opacity:0;visibility:hidden;translate:0 12px;transition:.35s;box-shadow:var(--sh2)}
 #toTop.show{opacity:1;visibility:visible;translate:0 0}
 #toTop:hover{background:var(--orange)}
-body.cx-open #toTop{opacity:0;visibility:hidden;pointer-events:none}
 /* dialogs */
 dialog{border:1px solid var(--line);border-radius:18px;max-width:640px;width:calc(100% - 36px);padding:0;background:var(--card);color:var(--ink);box-shadow:var(--sh3)}
 dialog::backdrop{background:rgba(15,36,28,.55);backdrop-filter:blur(3px)}
@@ -564,9 +560,12 @@ body{font-size:15.5px}
 .dp-grid{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr}
 .ex-nums{gap:12px}
-#cxFab{right:12px;bottom:76px;width:50px;height:50px}
-#cxPanel{right:12px;bottom:136px}
-#toTop{right:12px;bottom:136px}
+#rail{right:10px;bottom:88px;padding:8px 6px;gap:6px;max-height:calc(100vh - 185px);max-height:calc(100dvh - 185px)}
+.rail-list{gap:6px}
+.rail-a{width:36px;height:36px}
+.rail-a .ic{width:16px;height:16px}
+#railTab{right:10px;bottom:88px;width:42px;height:42px}
+#toTop{left:12px;bottom:12px;width:44px;height:44px}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
@@ -604,6 +603,8 @@ html{scroll-behavior:auto}
 <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-chev-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.8-7-11a7 7 0 0 1 14 0c0 5.2-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
 <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"/><path d="M14 2v5h5M9 12h6M9 16h6"/></symbol>
 <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h7" stroke-dasharray="3 3"/></symbol>
@@ -736,7 +737,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 01 ABOUT -->
+<!-- 01 ABOUT — founder portrait -->
 <section class="about" id="about" data-spy="about" aria-labelledby="ab-h">
   <div class="geo" aria-hidden="true">
     <svg class="lg drift" style="width:300px;height:300px;top:-60px;left:-90px;rotate:-10deg"><use href="#g-square"/></svg>
@@ -744,7 +745,7 @@ html{scroll-behavior:auto}
   </div>
   <div class="wrap about-grid">
     <div class="about-media reveal">
-      <figure class="fig about-fig brand-plate"><img data-img="1" src="1.jpeg" alt="Romaannexus RN monogram — the founder-led studio brand mark" width="1000" height="1250" loading="lazy" decoding="async"><figcaption class="fig-cap">ROMAANNEXUS · FOUNDER-LED</figcaption></figure>
+      <figure class="fig about-fig portrait"><img data-img="19" src="19.jpeg" alt="Portrait of Asadjevan, founder of Romaannexus" width="1000" height="1250" loading="lazy" decoding="async"><figcaption class="fig-cap">ASADJEVAN · FOUNDER</figcaption></figure>
       <figure class="fig about-desk"><img data-img="13" src="13.jpeg" alt="The founder's workspace with dual monitors, headset, clipboard and notebook" width="800" height="600" loading="lazy" decoding="async"></figure>
       <div class="about-name"><span class="founder-dot" aria-hidden="true">A</span><div><b>Asadjevan</b><small>Founder · Romaannexus</small></div><a class="link-arrow" href="https://asadjevan.online" target="_blank" rel="noopener" style="margin-left:auto">asadjevan.online <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </div>
@@ -1270,12 +1271,12 @@ html{scroll-behavior:auto}
   </div>
 </footer>
 
-<!-- floating connect — RIGHT side -->
-<button id="cxFab" class="js-only" aria-label="Connect with Romaannexus" aria-expanded="false" aria-controls="cxPanel"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
-<div id="cxPanel" class="js-only" role="dialog" aria-label="Connect with Romaannexus">
-  <div class="cx-head"><div><b>Connect</b><small>ROMAANNEXUS · WORLDWIDE</small></div><button class="cx-close" id="cxClose" aria-label="Close connect panel"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-  <div class="cx-grid" id="cxGrid"></div>
+<!-- right-side quick-links rail: straight column, always visible, hide/show remembered -->
+<div id="rail" class="js-only" role="navigation" aria-label="Quick contact and social links">
+  <div class="rail-list" id="railList"></div>
+  <button class="rail-hide" id="railHide" aria-label="Hide quick links" title="Hide links"><svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></button>
 </div>
+<button id="railTab" class="js-only" aria-label="Show quick links" title="Show links" hidden><svg class="ic" aria-hidden="true"><use href="#i-chev-up"/></svg></button>
 <button id="toTop" class="js-only" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
 
 <!-- privacy dialog -->
@@ -1350,14 +1351,11 @@ var loadedAt = Date.now();
 
 $('#year').textContent = new Date().getFullYear();
 
-/* ============ favicon: use file 17 (192x192); RN fallback never blank ============ */
+/* favicon: if the real 192px icon is missing, drop those links so the RN badge shows (never blank) */
 (function(){
-  var fav=$('#favicon'), apple=$('#appleIcon');
-  var cands=['17.png','17.jpeg','17.jpg','1.png','1.jpeg','romaannexus-site/17.png'];
-  var i=0, t=new Image();
-  t.onload=function(){ fav.href=cands[i]; apple.href=cands[i]; };
-  t.onerror=function(){ i++; if(i<cands.length){ t.src=cands[i]; } };
-  t.src=cands[0];
+  var t=new Image();
+  t.onerror=function(){ $$('link[data-real-icon]').forEach(function(l){ l.remove(); }); };
+  t.src='17.png';
 })();
 
 /* ============ smart image loader — every extension & folder ============ */
@@ -1549,32 +1547,35 @@ function openChat(){
 }
 $('#chatOpen').addEventListener('click', openChat);
 
-/* ============ floating connect sheet (right) ============ */
-var cxFab=$('#cxFab'), cxPanel=$('#cxPanel'), cxGrid=$('#cxGrid');
-(function buildConnect(){
+/* ============ right rail: straight visible column + hide/show memory ============ */
+var rail=$('#rail'), railList=$('#railList'), railHide=$('#railHide'), railTab=$('#railTab');
+(function buildRail(){
+  function item(href,label,icon,cls,ext){
+    return '<a class="rail-a'+(cls?' '+cls:'')+'" href="'+href+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+' aria-label="'+label+'"><svg class="ic" aria-hidden="true"><use href="#'+icon+'"/></svg><span class="tip">'+label+'</span></a>';
+  }
   var html='';
-  if(WA_READY) html+='<a class="cx-item wa" href="'+WA_URL+'" target="_blank" rel="noopener noreferrer"><span class="cx-ic"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg></span><span>WhatsApp</span></a>';
-  html+='<a class="cx-item" href="mailto:'+CONFIG.email+'"><span class="cx-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span>Email</span></a>';
-  html+='<button class="cx-item" type="button" id="cxChat"><span class="cx-ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span>Live chat</span></button>';
+  if(WA_READY) html+=item(WA_URL,'WhatsApp','i-wa','wa',true);
+  html+=item('mailto:'+CONFIG.email,'Email','i-mail','',false);
+  html+='<button class="rail-a" type="button" id="railChat" aria-label="Live chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="tip">Live chat</span></button>';
   Object.keys(CONFIG.socials).forEach(function(k){
     var u=CONFIG.socials[k];
-    if(u && /^https:\/\//i.test(u) && SOCIAL_META[k]){
-      html+='<a class="cx-item" href="'+u.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer"><span class="cx-ic"><svg class="ic" aria-hidden="true"><use href="#'+SOCIAL_META[k][0]+'"/></svg></span><span>'+SOCIAL_META[k][1]+'</span></a>';
-    }
+    if(u && /^https:\/\//i.test(u) && SOCIAL_META[k]) html+=item(u.replace(/"/g,'&quot;'),SOCIAL_META[k][1],SOCIAL_META[k][0],'',true);
   });
-  html+='<a class="cx-item" href="'+CONFIG.projectsUrl+'" target="_blank" rel="noopener"><span class="cx-ic"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></span><span>Projects</span></a>';
-  html+='<a class="cx-item" href="'+CONFIG.founderSite+'" target="_blank" rel="noopener"><span class="cx-ic"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><span>Founder</span></a>';
-  cxGrid.innerHTML=html;
-  $('#cxChat').addEventListener('click', function(){ closeCx(); openChat(); });
+  html+=item(CONFIG.projectsUrl,'Projects','i-grid','',true);
+  html+=item(CONFIG.founderSite,'Founder site','i-user','',true);
+  railList.innerHTML=html;
+  $('#railChat').addEventListener('click', openChat);
 })();
-function openCx(){ cxPanel.classList.add('open'); document.body.classList.add('cx-open'); cxFab.setAttribute('aria-expanded','true'); setTimeout(function(){ var f=$('.cx-item',cxPanel); if(f) f.focus(); },120); }
-function closeCx(){ cxPanel.classList.remove('open'); document.body.classList.remove('cx-open'); cxFab.setAttribute('aria-expanded','false'); }
-cxFab.addEventListener('click', function(){ cxPanel.classList.contains('open') ? closeCx() : openCx(); });
-$('#cxClose').addEventListener('click', function(){ closeCx(); cxFab.focus(); });
-document.addEventListener('click', function(e){
-  if(cxPanel.classList.contains('open') && !cxPanel.contains(e.target) && !cxFab.contains(e.target)) closeCx();
-});
-document.addEventListener('keydown', function(e){ if(e.key==='Escape' && cxPanel.classList.contains('open')){ closeCx(); cxFab.focus(); } });
+function setRail(hidden){
+  rail.hidden=hidden; railTab.hidden=!hidden;
+  try{ localStorage.setItem('rx-rail', hidden?'0':'1'); }catch(e){}
+}
+railHide.addEventListener('click', function(){ setRail(true); railTab.focus(); });
+railTab.addEventListener('click', function(){ setRail(false); railHide.focus(); });
+(function(){
+  var saved=null; try{ saved=localStorage.getItem('rx-rail'); }catch(e){}
+  setRail(saved==='0');
+})();
 
 /* ============ contact choice popup ============ */
 var talk=$('#talk');
@@ -1912,14 +1913,13 @@ create policy "anon_insert_enquiries"
 
 GOOGLE SEARCH LOGO:
 • Keep 17.png (192x192) at the site root next to index.html.
-• Replace YOUR-DOMAIN.example in the JSON-LD "logo"/"image" and canonical
-  with your real domain AFTER deploy — Google needs absolute URLs.
-• Google picks the logo from structured data + favicon over time;
-  the RN data-URI favicon guarantees it is never blank meanwhile.
+• Replace YOUR-DOMAIN.example in JSON-LD logo/image + canonical with your
+  real domain AFTER deploy — Google needs absolute, crawlable URLs.
+• The RN data-URI favicon guarantees the tab icon is never blank.
 
 ASSET MAP (your numbering, extensions auto-detected):
-1 square RN logo (header/menu/loader/About) · 3 wide RN logo (footer)
-2 RN banner (social share + vision texture) · 17 search/favicon icon
+1 square RN logo · 3 wide RN logo (footer) · 2 RN banner (share + vision)
+17 search/favicon icon · 19 FOUNDER PORTRAIT (About)
 6 hero · 7/8/12/16 work · 9/10 dispatch · 11/14/15 studio strip · 13 founder desk
 4 & 5 spare brand banners.
 =====================================================================
