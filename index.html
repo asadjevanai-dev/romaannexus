@@ -7,23 +7,25 @@
 <meta name="description" content="Romaannexus is a founder-led digital studio in Pakistan, working worldwide. Websites, e-commerce, AI & automation, media, creative development and truck dispatching services.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#F7F4EE">
-<!-- TODO: replace with your real domain before launch -->
+<!-- TODO: replace YOUR-DOMAIN.example with your real domain everywhere before launch (canonical, OG, JSON-LD logo) -->
 <link rel="canonical" href="https://YOUR-DOMAIN.example/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Romaannexus — Websites that sell. Stories that stay.">
 <meta property="og:description" content="Founder-led digital studio. Web · E-commerce · AI · Media · Creative · Truck Dispatching. Pakistan → Worldwide.">
 <meta property="og:url" content="https://YOUR-DOMAIN.example/">
-<meta property="og:image" content="4.jpeg"><!-- make absolute URL after deploy -->
+<meta property="og:image" content="2.jpeg"><!-- RN banner — make absolute URL after deploy -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Romaannexus — Independent Digital Studio">
 <meta name="twitter:description" content="Websites that sell. Stories that stay. Pakistan → Worldwide.">
-<meta name="twitter:image" content="4.jpeg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5B41'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F7F4EE' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<meta name="twitter:image" content="2.jpeg">
+<!-- Favicon: RN fallback first (never blank); JS swaps in your 192x192 file 17 when found -->
+<link id="favicon" rel="icon" sizes="192x192" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5B41'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F7F4EE' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E">
+<link id="appleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5B41'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F7F4EE' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Romaannexus","email":"romaannexus@gmail.com","slogan":"Websites that sell. Stories that stay.","description":"Founder-led digital studio building websites, e-commerce, AI tools, media and creative projects, with truck dispatching services.","founder":{"@type":"Person","name":"Asadjevan","url":"https://asadjevan.online"},"areaServed":"Worldwide","address":{"@type":"PostalAddress","addressCountry":"PK"},"sameAs":["https://www.instagram.com/romaannexus/","https://www.facebook.com/profile.php?id=61578302042169","https://www.youtube.com/channel/UCdIW2E58c8Rss_DksgxfXog","https://www.tiktok.com/@romaannexus","https://x.com/Romaannexus","https://github.com/romaannexus"],"knowsAbout":["Web development","E-commerce","AI automation","Media production","Motion graphics","2D game development","Truck dispatching"]}
+{"@context":"https://schema.org","@type":"Organization","name":"Romaannexus","url":"https://YOUR-DOMAIN.example/","logo":"https://YOUR-DOMAIN.example/17.png","image":"https://YOUR-DOMAIN.example/17.png","email":"romaannexus@gmail.com","slogan":"Websites that sell. Stories that stay.","description":"Founder-led digital studio building websites, e-commerce, AI tools, media and creative projects, with truck dispatching services.","founder":{"@type":"Person","name":"Asadjevan","url":"https://asadjevan.online"},"areaServed":"Worldwide","address":{"@type":"PostalAddress","addressCountry":"PK"},"sameAs":["https://www.instagram.com/romaannexus/","https://www.facebook.com/profile.php?id=61578302042169","https://www.youtube.com/channel/UCdIW2E58c8Rss_DksgxfXog","https://www.tiktok.com/@romaannexus","https://x.com/Romaannexus","https://github.com/romaannexus"],"knowsAbout":["Web development","E-commerce","AI automation","Media production","Motion graphics","2D game development","Truck dispatching"]}
 </script>
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
@@ -85,6 +87,13 @@ p{color:var(--ink2)}
 .link-arrow:hover{border-color:var(--green)}
 .link-arrow:hover .ic{transform:translateX(4px)}
 .chip-tag{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.02em;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink2)}
+/* logo plates */
+.brand-mark{width:40px;height:40px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:var(--sh1);flex:none}
+.brand-mark img{width:100%;height:100%;object-fit:contain;padding:6px}
+.mm-logo{width:38px;height:38px;border-radius:10px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;flex:none}
+.mm-logo img{width:100%;height:100%;object-fit:contain;padding:5px}
+.ft-logo{display:inline-block;width:172px;background:var(--card);border-radius:12px;padding:10px 16px;box-shadow:var(--sh1);margin-bottom:10px}
+.ft-logo img{width:100%;height:auto;object-fit:contain}
 /* geometric background */
 .geo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .geo svg{position:absolute;color:var(--green);opacity:.07}
@@ -98,7 +107,8 @@ p{color:var(--ink2)}
 /* loading curtain */
 #veil{position:fixed;inset:0;z-index:10000;background:var(--paper);display:grid;place-items:center;pointer-events:none;animation:veilLift .8s cubic-bezier(.6,0,.3,1) 1.5s forwards}
 .veil-in{display:flex;flex-direction:column;align-items:center;gap:16px}
-.veil-mark{width:56px;height:56px;border-radius:16px;background:var(--green);color:var(--paper);display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:1.6rem;box-shadow:var(--sh2);animation:veilPop .6s cubic-bezier(.2,.7,.2,1)}
+.veil-mark{width:62px;height:62px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:var(--sh2);animation:veilPop .6s cubic-bezier(.2,.7,.2,1)}
+.veil-mark img{width:100%;height:100%;object-fit:contain;padding:9px}
 .veil-word{font-family:var(--mono);font-size:.7rem;letter-spacing:.5em;color:var(--ink2);padding-left:.5em}
 .veil-line{width:130px;height:2px;background:linear-gradient(90deg,var(--green),var(--orange));transform:scaleX(0);transform-origin:left;animation:veilLine 1s .15s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes veilPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
@@ -113,7 +123,6 @@ p{color:var(--ink2)}
 #hdr.scrolled{border-color:var(--line);box-shadow:0 10px 30px -20px rgba(20,23,21,.18)}
 .nav-bar{display:flex;align-items:center;gap:26px;height:76px}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
-.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:var(--paper);font-family:var(--disp);font-weight:700;font-size:1.1rem;box-shadow:var(--sh1)}
 .brand-name{font-family:var(--disp);font-weight:700;font-size:1.18rem;line-height:1.1;letter-spacing:-.01em}
 .brand-sub{font-family:var(--mono);font-size:.56rem;letter-spacing:.34em;color:var(--mut)}
 .nav-links{display:flex;gap:4px;align-items:center}
@@ -126,6 +135,7 @@ p{color:var(--ink2)}
 #mobileMenu{position:fixed;inset:0;z-index:950;background:var(--paper);padding:24px var(--pad) 40px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow-y:auto}
 #mobileMenu.open{opacity:1;visibility:visible}
 .mm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8vh}
+.mm-brand{display:flex;align-items:center;gap:10px}
 .mm-close{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;background:var(--card)}
 .mm-links{display:flex;flex-direction:column;gap:4px}
 .mm-links a{font-family:var(--disp);font-size:clamp(1.6rem,7vw,2.3rem);font-weight:600;padding:10px 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:16px;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s;transition-delay:var(--d,0s)}
@@ -430,9 +440,9 @@ body.lock{overflow:hidden}
 /* footer */
 footer{background:var(--deep);color:#B9C4BA;padding:clamp(48px,6vw,80px) 0 34px;position:relative;overflow:hidden}
 .ft-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:clamp(28px,4vw,60px);padding-bottom:40px;border-bottom:1px solid rgba(237,233,223,.14)}
-.ft-brand .brand-name{color:#F4F1E8;font-size:1.45rem}
+.ft-brand .brand-name{color:#F4F1E8;font-size:1.3rem;display:block;margin-bottom:2px}
 .ft-brand .brand-sub{color:#7FC8A4}
-.ft-tag{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:#EDE9DF;margin:18px 0 10px}
+.ft-tag{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:#EDE9DF;margin:16px 0 10px}
 .ft-cats{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;color:#8FA095}
 .ft-loc{margin-top:14px;font-size:.85rem;display:flex;align-items:center;gap:8px}
 .ft-loc .ic{width:15px;height:15px;color:var(--orange)}
@@ -448,12 +458,12 @@ footer h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:#7
 .ft-bottom .socials a{background:transparent;border-color:rgba(237,233,223,.2);color:#B9C4BA;box-shadow:none}
 .ft-bottom .socials a:hover{background:#7FC8A4;border-color:#7FC8A4;color:var(--deep)}
 .ft-credit{font-family:var(--serif);font-style:italic;color:#8FA095}
-/* connect float sheet */
-#cxFab{position:fixed;left:18px;bottom:18px;z-index:941;width:54px;height:54px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;box-shadow:var(--sh2);transition:transform .3s,background .3s}
+/* floating connect — RIGHT side, above the Tawk chat bubble */
+#cxFab{position:fixed;right:18px;bottom:84px;z-index:941;width:54px;height:54px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;box-shadow:var(--sh2);transition:transform .3s,background .3s}
 #cxFab:hover{transform:translateY(-3px) scale(1.05);background:var(--green2)}
 #cxFab .ic{width:22px;height:22px;transition:transform .35s}
 #cxFab[aria-expanded="true"] .ic{transform:rotate(135deg)}
-#cxPanel{position:fixed;left:18px;bottom:84px;z-index:941;width:min(300px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh3);padding:16px;opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transform-origin:bottom left;transition:opacity .3s,transform .3s,visibility .3s}
+#cxPanel{position:fixed;right:18px;bottom:148px;z-index:941;width:min(300px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh3);padding:16px;opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transform-origin:bottom right;transition:opacity .3s,transform .3s,visibility .3s}
 #cxPanel.open{opacity:1;visibility:visible;transform:none}
 .cx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .cx-head b{font-family:var(--disp);font-size:.95rem}
@@ -469,9 +479,10 @@ footer h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:#7
 .cx-item.wa:hover .cx-ic{background:#178A45}
 .cx-item .ic{width:19px;height:19px}
 .cx-item span{font-size:.6rem;font-weight:700;color:var(--mut);letter-spacing:.02em;text-align:center;line-height:1.2}
-#toTop{position:fixed;right:18px;bottom:96px;z-index:940;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;opacity:0;visibility:hidden;translate:0 12px;transition:.35s;box-shadow:var(--sh2)}
+#toTop{position:fixed;right:18px;bottom:148px;z-index:940;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;opacity:0;visibility:hidden;translate:0 12px;transition:.35s;box-shadow:var(--sh2)}
 #toTop.show{opacity:1;visibility:visible;translate:0 0}
 #toTop:hover{background:var(--orange)}
+body.cx-open #toTop{opacity:0;visibility:hidden;pointer-events:none}
 /* dialogs */
 dialog{border:1px solid var(--line);border-radius:18px;max-width:640px;width:calc(100% - 36px);padding:0;background:var(--card);color:var(--ink);box-shadow:var(--sh3)}
 dialog::backdrop{background:rgba(15,36,28,.55);backdrop-filter:blur(3px)}
@@ -502,7 +513,7 @@ dialog::backdrop{background:rgba(15,36,28,.55);backdrop-filter:blur(3px)}
 .t-badge{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;background:var(--orange);color:#fff;padding:4px 9px;border-radius:999px;margin-left:auto;flex:none}
 .talk-opt.wa .t-badge{background:rgba(255,255,255,.22)}
 .talk-opt.wa .t-badge + .t-arrow{margin-left:10px}
-.talk-foot{padding:14px 26px 24px;font-size:.74rem;color:var(--mut);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.talk-foot{padding:14px 26px 24px;font-size:.74rem;color:var(--mut)}
 .talk-x{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;position:absolute;top:16px;right:16px;background:var(--paper)}
 /* responsive */
 @media (max-width:1100px){
@@ -544,7 +555,6 @@ dialog::backdrop{background:rgba(15,36,28,.55);backdrop-filter:blur(3px)}
 .flow-arrow{transform:rotate(90deg);align-self:center}
 .ft-grid{grid-template-columns:1fr}
 .pg-hint{margin-left:0;width:100%}
-#toTop{bottom:88px}
 }
 @media (min-width:721px){.hero-chips-m{display:none}}
 @media (max-width:430px){
@@ -554,8 +564,9 @@ body{font-size:15.5px}
 .dp-grid{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr}
 .ex-nums{gap:12px}
-#cxFab{left:12px;bottom:12px;width:50px;height:50px}
-#cxPanel{left:12px;bottom:74px}
+#cxFab{right:12px;bottom:76px;width:50px;height:50px}
+#cxPanel{right:12px;bottom:136px}
+#toTop{right:12px;bottom:136px}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
@@ -569,7 +580,7 @@ html{scroll-behavior:auto}
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<div id="veil" aria-hidden="true"><div class="veil-in"><span class="veil-mark">R</span><span class="veil-word">ROMAANNEXUS</span><i class="veil-line"></i></div></div>
+<div id="veil" aria-hidden="true"><div class="veil-in"><span class="veil-mark"><img data-img="1" src="1.jpeg" alt=""></span><span class="veil-word">ROMAANNEXUS</span><i class="veil-line"></i></div></div>
 <div id="progress" aria-hidden="true"></div>
 <div id="cursor" aria-hidden="true" class="js-only"></div>
 
@@ -625,7 +636,7 @@ html{scroll-behavior:auto}
 <header id="hdr">
   <div class="wrap nav-bar">
     <a class="brand" href="#top" aria-label="Romaannexus — home">
-      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-mark"><img data-img="1" src="1.jpeg" alt="Romaannexus RN logo"></span>
       <span><span class="brand-name">Romaannexus</span><br><span class="brand-sub">DIGITAL&nbsp;STUDIO</span></span>
     </a>
     <nav class="nav-links" aria-label="Primary">
@@ -645,7 +656,7 @@ html{scroll-behavior:auto}
 <!-- mobile menu -->
 <div id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="mm-top">
-    <span class="brand-name">Romaannexus</span>
+    <span class="mm-brand"><span class="mm-logo"><img data-img="1" src="1.jpeg" alt="Romaannexus RN logo"></span><span class="brand-name">Romaannexus</span></span>
     <button class="mm-close" id="menuClose" aria-label="Close menu"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
   <nav class="mm-links" aria-label="Mobile">
@@ -666,7 +677,7 @@ html{scroll-behavior:auto}
 
 <main id="main">
 
-<!-- 1 · HERO — the promise -->
+<!-- HERO -->
 <section class="hero" data-spy="top" aria-label="Introduction">
   <div class="geo" aria-hidden="true">
     <svg class="lg spin" style="width:430px;height:430px;top:-140px;right:-110px"><use href="#g-ring2"/></svg>
@@ -725,7 +736,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 2 · ABOUT — the person -->
+<!-- 01 ABOUT -->
 <section class="about" id="about" data-spy="about" aria-labelledby="ab-h">
   <div class="geo" aria-hidden="true">
     <svg class="lg drift" style="width:300px;height:300px;top:-60px;left:-90px;rotate:-10deg"><use href="#g-square"/></svg>
@@ -733,7 +744,6 @@ html{scroll-behavior:auto}
   </div>
   <div class="wrap about-grid">
     <div class="about-media reveal">
-      <!-- Swap data-img="1" to your real founder portrait file anytime; until then the RN brand plate shows. -->
       <figure class="fig about-fig brand-plate"><img data-img="1" src="1.jpeg" alt="Romaannexus RN monogram — the founder-led studio brand mark" width="1000" height="1250" loading="lazy" decoding="async"><figcaption class="fig-cap">ROMAANNEXUS · FOUNDER-LED</figcaption></figure>
       <figure class="fig about-desk"><img data-img="13" src="13.jpeg" alt="The founder's workspace with dual monitors, headset, clipboard and notebook" width="800" height="600" loading="lazy" decoding="async"></figure>
       <div class="about-name"><span class="founder-dot" aria-hidden="true">A</span><div><b>Asadjevan</b><small>Founder · Romaannexus</small></div><a class="link-arrow" href="https://asadjevan.online" target="_blank" rel="noopener" style="margin-left:auto">asadjevan.online <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
@@ -757,7 +767,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 3 · SERVICES — the offer -->
+<!-- 02 SERVICES -->
 <section class="services" id="services" data-spy="services" aria-labelledby="svc-h">
   <div class="geo" aria-hidden="true">
     <svg class="lg drift" style="width:250px;height:250px;top:-70px;right:-60px;rotate:18deg"><use href="#g-square"/></svg>
@@ -851,7 +861,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 4 · WORK — the evidence -->
+<!-- 03 WORK -->
 <section class="work" id="work" data-spy="work" aria-labelledby="work-h">
   <div class="geo" aria-hidden="true">
     <svg class="lg" style="width:380px;height:380px;bottom:-130px;right:-90px;opacity:.07"><use href="#g-arc"/></svg>
@@ -914,7 +924,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 5 · PROCESS — the method -->
+<!-- 04 PROCESS -->
 <section class="process" aria-labelledby="pr-h">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -930,7 +940,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 6 · DISPATCH — the specialty -->
+<!-- 05 DISPATCH -->
 <section class="dispatch" id="dispatch" data-spy="dispatch" aria-labelledby="dp-h">
   <div class="geo" aria-hidden="true">
     <svg class="lg spin" style="width:460px;height:460px;top:-160px;right:-140px;color:#7FC8A4;opacity:.07"><use href="#g-ring2"/></svg>
@@ -1051,7 +1061,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 7 · STACK — the tools -->
+<!-- 06 STACK -->
 <section class="stack" aria-labelledby="st-h">
   <div class="geo" aria-hidden="true">
     <svg class="lg" style="width:220px;height:220px;top:-40px;right:-70px;opacity:.06"><use href="#g-ring"/></svg>
@@ -1072,7 +1082,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 8 · VISION — the future -->
+<!-- 07 VISION -->
 <section class="vision" aria-labelledby="vi-h">
   <div class="vision-bg" aria-hidden="true"><img data-img="2" src="2.jpeg" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
   <div class="geo" aria-hidden="true">
@@ -1101,7 +1111,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 9 · PLAYGROUND — the personality -->
+<!-- 08 PLAYGROUND -->
 <section class="playground" id="playground" aria-labelledby="pg-h">
   <div class="wrap">
     <div class="pg-panel reveal">
@@ -1128,7 +1138,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 10 · FAQ — the answers -->
+<!-- 09 FAQ -->
 <section class="faq" id="faq" aria-labelledby="faq-h">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -1151,7 +1161,7 @@ html{scroll-behavior:auto}
   </div>
 </section>
 
-<!-- 11 · CONTACT — the action -->
+<!-- 10 CONTACT -->
 <section class="contact" id="contact" data-spy="contact" aria-labelledby="ct-h">
   <div class="geo" aria-hidden="true">
     <svg class="lg" style="width:200px;height:200px;top:-30px;right:8%;opacity:.08"><use href="#g-dots"/></svg>
@@ -1227,7 +1237,8 @@ html{scroll-behavior:auto}
   <div class="wrap">
     <div class="ft-grid">
       <div class="ft-brand">
-        <span class="brand-name">Romaannexus</span><br>
+        <span class="ft-logo"><img data-img="3" src="3.jpeg" alt="Romaannexus RN wordmark logo"></span>
+        <span class="brand-name">Romaannexus</span>
         <span class="brand-sub">DIGITAL STUDIO</span>
         <p class="ft-tag">Websites that sell. Stories that stay.</p>
         <p class="ft-cats">WEB · E-COMMERCE · AI · MEDIA</p>
@@ -1259,7 +1270,7 @@ html{scroll-behavior:auto}
   </div>
 </footer>
 
-<!-- floating connect -->
+<!-- floating connect — RIGHT side -->
 <button id="cxFab" class="js-only" aria-label="Connect with Romaannexus" aria-expanded="false" aria-controls="cxPanel"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
 <div id="cxPanel" class="js-only" role="dialog" aria-label="Connect with Romaannexus">
   <div class="cx-head"><div><b>Connect</b><small>ROMAANNEXUS · WORLDWIDE</small></div><button class="cx-close" id="cxClose" aria-label="Close connect panel"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
@@ -1280,7 +1291,7 @@ html{scroll-behavior:auto}
   </div>
 </dialog>
 
-<!-- contact choice dialog -->
+<!-- contact choice popup: WhatsApp first, then form, then email -->
 <dialog id="talk" aria-labelledby="tk-h">
   <button class="talk-x" id="talkClose" aria-label="Close"><svg class="ic" style="width:16px;height:16px" aria-hidden="true"><use href="#i-close"/></svg></button>
   <div class="talk-head"><h3 id="tk-h">Let's talk.</h3><p>Choose what suits you — the founder replies personally.</p></div>
@@ -1302,7 +1313,7 @@ html{scroll-behavior:auto}
       <svg class="t-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
     </a>
   </div>
-  <div class="talk-foot"><span>Pakistan → Worldwide · replies from the founder</span></div>
+  <div class="talk-foot">Pakistan → Worldwide · replies from the founder</div>
 </dialog>
 
 <script>
@@ -1313,9 +1324,10 @@ var CONFIG = {
   projectsUrl: 'https://asadjevan.github.io/projects/',
   founderSite: 'https://asadjevan.online',
   email: 'romaannexus@gmail.com',
-  whatsapp: '',   // [ADD YOUR WHATSAPP NUMBER] digits only, intl format e.g. '923001234567' — activates WhatsApp everywhere
-  supabaseUrl: '',// [ADD SUPABASE PROJECT URL] Dashboard → Settings → Data API → e.g. 'https://abcd1234.supabase.co'
-  supabaseKey: 'sb_publishable_i4QqTIUMFlFNO_lBBI4cow_hI4CAu6f', // publishable ONLY — never a secret key here
+  whatsapp: '923164630733',          // 0316 4630733 → +92 316 4630733
+  whatsappDisplay: '+92 316 4630733',
+  supabaseUrl: '',                   // [ADD SUPABASE PROJECT URL] Dashboard → Settings → Data API
+  supabaseKey: 'sb_publishable_i4QqTIUMFlFNO_lBBI4cow_hI4CAu6f', // publishable ONLY
   web3formsKey: '0e451b21-a627-46e4-b2f4-d8e9bb15c756',
   socials: {
     instagram: 'https://www.instagram.com/romaannexus/',
@@ -1338,14 +1350,24 @@ var loadedAt = Date.now();
 
 $('#year').textContent = new Date().getFullYear();
 
-/* ============ smart image loader — tries every extension & folder ============ */
+/* ============ favicon: use file 17 (192x192); RN fallback never blank ============ */
+(function(){
+  var fav=$('#favicon'), apple=$('#appleIcon');
+  var cands=['17.png','17.jpeg','17.jpg','1.png','1.jpeg','romaannexus-site/17.png'];
+  var i=0, t=new Image();
+  t.onload=function(){ fav.href=cands[i]; apple.href=cands[i]; };
+  t.onerror=function(){ i++; if(i<cands.length){ t.src=cands[i]; } };
+  t.src=cands[0];
+})();
+
+/* ============ smart image loader — every extension & folder ============ */
 function phSvg(label){
   var safe = String(label||'Romaannexus').replace(/&/g,'&amp;').replace(/</g,'&lt;');
   var s = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'>"
     + "<rect width='800' height='600' fill='#EFEAE1'/>"
     + "<g stroke='#DCD6C9' stroke-width='1'><path d='M0 150h800M0 300h800M0 450h800M200 0v600M400 0v600M600 0v600'/></g>"
-    + "<rect x='330' y='230' width='140' height='140' rx='28' fill='#1E5B41'/>"
-    + "<text x='400' y='322' font-family='Georgia,serif' font-size='72' font-weight='700' fill='#F7F4EE' text-anchor='middle'>R</text>"
+    + "<rect x='310' y='220' width='180' height='150' rx='28' fill='#1E5B41'/>"
+    + "<text x='400' y='322' font-family='Arial,sans-serif' font-size='64' font-weight='700' fill='#F7F4EE' text-anchor='middle'>RN</text>"
     + "<text x='400' y='430' font-family='Georgia,serif' font-size='26' fill='#3E4540' text-anchor='middle'>Romaannexus</text>"
     + "<text x='400' y='462' font-family='monospace' font-size='13' letter-spacing='3' fill='#6E746B' text-anchor='middle'>"+safe+"</text></svg>";
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
@@ -1361,7 +1383,7 @@ $$('img[data-img]').forEach(function(img){
     else{ img.removeEventListener('error',next); img.src=phSvg('IMAGE '+base+' · COMING SOON'); }
   }
   img.addEventListener('error',next);
-  if(img.complete && img.naturalWidth===0){ next(); } /* already failed before JS ran */
+  if(img.complete && img.naturalWidth===0){ next(); }
 });
 
 /* ============ loading curtain + staged hero ============ */
@@ -1375,7 +1397,7 @@ function liftVeil(){
 if(RM){ liftVeil(); }
 else{
   window.addEventListener('load', function(){ setTimeout(liftVeil, 350); });
-  setTimeout(liftVeil, 1600); /* never block content */
+  setTimeout(liftVeil, 1600);
 }
 
 /* ============ header / progress / to-top / parallax ============ */
@@ -1494,18 +1516,18 @@ $$('[data-service]').forEach(function(el){
 
 /* ============ socials renderer ============ */
 var SOCIAL_META={instagram:['i-ig','Instagram'],facebook:['i-fb','Facebook'],youtube:['i-yt','YouTube'],tiktok:['i-tt','TikTok'],x:['i-x','X'],github:['i-gh','GitHub'],linkedin:['i-li','LinkedIn']};
-function socialAnchors(cls){
+function socialAnchors(){
   var html='';
   Object.keys(CONFIG.socials).forEach(function(k){
     var u=CONFIG.socials[k];
     if(u && /^https:\/\//i.test(u) && SOCIAL_META[k]){
-      html+='<a class="'+cls+'" href="'+u.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer" aria-label="'+SOCIAL_META[k][1]+'"><svg class="ic" aria-hidden="true"><use href="#'+SOCIAL_META[k][0]+'"/></svg>'+(cls==='cx-item'?'<span>'+SOCIAL_META[k][1]+'</span>':'')+'</a>';
+      html+='<a href="'+u.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener noreferrer" aria-label="'+SOCIAL_META[k][1]+'"><svg class="ic" aria-hidden="true"><use href="#'+SOCIAL_META[k][0]+'"/></svg></a>';
     }
   });
   return html;
 }
-$('#socialsContact').innerHTML = socialAnchors('');
-$('#socialsFooter').innerHTML = socialAnchors('');
+$('#socialsContact').innerHTML = socialAnchors();
+$('#socialsFooter').innerHTML = socialAnchors();
 
 /* ============ contact channels ============ */
 if(CONFIG.email){
@@ -1514,7 +1536,7 @@ if(CONFIG.email){
 }
 if(WA_READY){
   $('#rowWa').hidden=false;
-  var wl=$('#waLink'); wl.href=WA_URL; wl.textContent='+'+CONFIG.whatsapp;
+  var wl=$('#waLink'); wl.href=WA_URL; wl.textContent=CONFIG.whatsappDisplay;
   var tw=$('#talkWa'); tw.hidden=false; tw.href=WA_URL;
 }
 
@@ -1527,7 +1549,7 @@ function openChat(){
 }
 $('#chatOpen').addEventListener('click', openChat);
 
-/* ============ floating connect sheet ============ */
+/* ============ floating connect sheet (right) ============ */
 var cxFab=$('#cxFab'), cxPanel=$('#cxPanel'), cxGrid=$('#cxGrid');
 (function buildConnect(){
   var html='';
@@ -1545,8 +1567,8 @@ var cxFab=$('#cxFab'), cxPanel=$('#cxPanel'), cxGrid=$('#cxGrid');
   cxGrid.innerHTML=html;
   $('#cxChat').addEventListener('click', function(){ closeCx(); openChat(); });
 })();
-function openCx(){ cxPanel.classList.add('open'); cxFab.setAttribute('aria-expanded','true'); setTimeout(function(){ var f=$('.cx-item',cxPanel); if(f) f.focus(); },120); }
-function closeCx(){ cxPanel.classList.remove('open'); cxFab.setAttribute('aria-expanded','false'); }
+function openCx(){ cxPanel.classList.add('open'); document.body.classList.add('cx-open'); cxFab.setAttribute('aria-expanded','true'); setTimeout(function(){ var f=$('.cx-item',cxPanel); if(f) f.focus(); },120); }
+function closeCx(){ cxPanel.classList.remove('open'); document.body.classList.remove('cx-open'); cxFab.setAttribute('aria-expanded','false'); }
 cxFab.addEventListener('click', function(){ cxPanel.classList.contains('open') ? closeCx() : openCx(); });
 $('#cxClose').addEventListener('click', function(){ closeCx(); cxFab.focus(); });
 document.addEventListener('click', function(e){
@@ -1578,15 +1600,10 @@ $('#privacyClose').addEventListener('click', function(){ if(dlg.close) dlg.close
 dlg.addEventListener('click', function(e){ if(e.target===dlg && dlg.close) dlg.close(); });
 
 /* ============ dev configuration note ============ */
-if(DEV){
-  var missing=[];
-  if(!SB_READY) missing.push('Supabase project URL (CONFIG.supabaseUrl) — enquiries are email-only until set, and the SQL at the bottom of this file must be run.');
-  if(!WA_READY) missing.push('WhatsApp number (CONFIG.whatsapp) — the recommended WhatsApp button stays hidden until set.');
-  if(missing.length){
-    var dn=$('#devNote');
-    dn.style.display='block';
-    dn.innerHTML='<b>Development configuration notice</b><br>• '+missing.join('<br>• ');
-  }
+if(DEV && !SB_READY){
+  var dn=$('#devNote');
+  dn.style.display='block';
+  dn.innerHTML='<b>Development configuration notice</b><br>• Supabase project URL (CONFIG.supabaseUrl) is not set — enquiries are email-only until you add it and run the SQL at the bottom of this file.';
 }
 
 /* ============ contact form ============ */
@@ -1675,11 +1692,11 @@ form.addEventListener('submit', function(e){
     if(SB_READY && !sbOK && console && console.warn) console.warn('Supabase insert failed — check URL, table schema and RLS policies.');
     if(emailOK && sbOK){ setStatus('ok','Thank you — your enquiry was emailed to our team and saved to our system. We will reply soon.'); }
     else if(emailOK){ setStatus('ok','Thank you — your enquiry was emailed to our team. We will reply soon.'); }
-    else if(sbOK){ setStatus('warn','Your enquiry was saved to our system, but the email notification failed. For anything urgent, please use live chat.'); }
-    else{ setStatus('err','Sorry — your enquiry could not be sent right now. Please try again in a minute, or reach us via live chat.'); }
+    else if(sbOK){ setStatus('warn','Your enquiry was saved to our system, but the email notification failed. For anything urgent, please use WhatsApp or live chat.'); }
+    else{ setStatus('err','Sorry — your enquiry could not be sent right now. Please try again in a minute, or reach us on WhatsApp.'); }
     if(emailOK||sbOK){ form.reset(); try{ localStorage.setItem('rx-last', String(Date.now())); }catch(err){} }
   }).catch(function(){
-    setStatus('err','Something went wrong while sending. Please try again or use live chat.');
+    setStatus('err','Something went wrong while sending. Please try again or use WhatsApp.');
   }).finally(function(){
     sending=false; btn.classList.remove('loading'); btn.disabled=false; btnLabel.textContent='Send Enquiry';
   });
@@ -1855,12 +1872,9 @@ s0.parentNode.insertBefore(s1,s0);
 =====================================================================
 SUPABASE SETUP — run once in Supabase Dashboard → SQL Editor
 =====================================================================
-SECURITY:
-• Frontend uses ONLY the publishable key (safe for browsers).
-• NEVER put a secret key (sb_secret_...) or service_role key in this
-  file or any frontend code — secret keys bypass Row Level Security.
-• If a secret key was ever shared or committed, ROTATE IT now:
-  Dashboard → Settings → API Keys → roll the secret key.
+SECURITY: frontend uses ONLY the publishable key. NEVER put a secret
+key (sb_secret_...) or service_role key in frontend code. If a secret
+key was ever shared, ROTATE IT: Settings → API Keys → roll secret key.
 
 create extension if not exists pgcrypto;
 
@@ -1891,21 +1905,23 @@ create policy "anon_insert_enquiries"
   with check (status = 'new');
 
 -- No SELECT/UPDATE/DELETE policies for anon → visitors can never read
--- or modify anyone's enquiries. Manage rows in the Table Editor
--- (service role) or a protected server-side admin app only.
+-- or modify enquiries. Manage rows via Table Editor (service role).
 -- Frontend spam controls: honeypot, time-trap, 45s cooldown, whitelists.
--- For stronger protection add Cloudflare Turnstile or an Edge Function
--- with per-IP rate limiting.
 
--- CONNECT: copy Project URL (Dashboard → Settings → Data API,
--- https://xxxx.supabase.co) into CONFIG.supabaseUrl above. Until then
--- the form is honestly email-only and shows a dev notice on
--- localhost or ?dev=1. No success is ever faked.
+-- CONNECT: paste Project URL (Settings → Data API) into CONFIG.supabaseUrl.
 
-IMAGE FILES (your current numbering — extensions auto-detected):
-1 RN brand plate (About) · 2 vision texture · 4 social-share banner
+GOOGLE SEARCH LOGO:
+• Keep 17.png (192x192) at the site root next to index.html.
+• Replace YOUR-DOMAIN.example in the JSON-LD "logo"/"image" and canonical
+  with your real domain AFTER deploy — Google needs absolute URLs.
+• Google picks the logo from structured data + favicon over time;
+  the RN data-URI favicon guarantees it is never blank meanwhile.
+
+ASSET MAP (your numbering, extensions auto-detected):
+1 square RN logo (header/menu/loader/About) · 3 wide RN logo (footer)
+2 RN banner (social share + vision texture) · 17 search/favicon icon
 6 hero · 7/8/12/16 work · 9/10 dispatch · 11/14/15 studio strip · 13 founder desk
-3 and 5 are spare brand banners.
+4 & 5 spare brand banners.
 =====================================================================
 -->
 </body>
