@@ -18,11 +18,10 @@
 <meta name="twitter:title" content="Romaannexus — Independent Digital Studio">
 <meta name="twitter:description" content="Websites that sell. Stories that stay. Pakistan → Worldwide.">
 <meta name="twitter:image" content="https://romaannexus.online/2.png">
-<!-- Repo-confirmed assets: 17.png is the 192x192 mark at site root. Real PNG icon first so browsers and Google use it; RN badge last as never-blank fallback. -->
+<!-- ONLY the real 17.png mark is declared as the icon (no SVG fallback link here: browsers prefer SVG and would show RN instead of your logo). RN is injected by JS only if 17.png ever fails. -->
 <link rel="icon" type="image/png" sizes="192x192" href="17.png">
 <link rel="shortcut icon" type="image/png" href="17.png">
 <link rel="apple-touch-icon" href="17.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5B41'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F7F4EE' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500&display=swap" rel="stylesheet">
@@ -128,6 +127,10 @@ p{color:var(--ink2)}
 #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:10002;background:linear-gradient(90deg,var(--green),var(--orange))}
 #cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--green);border-radius:50%;z-index:9999;pointer-events:none;opacity:0;transition:width .25s,height .25s,margin .25s,border-color .25s,opacity .3s}
 #cursor.on{width:52px;height:52px;margin:-26px 0 0 -26px;border-color:var(--orange)}
+/* toast */
+#toast{position:fixed;left:50%;bottom:26px;translate:-50% 16px;z-index:9995;background:var(--ink);color:var(--paper);font-size:.84rem;font-weight:600;padding:12px 20px;border-radius:999px;box-shadow:var(--sh3);display:flex;align-items:center;gap:10px;opacity:0;visibility:hidden;transition:opacity .3s,translate .3s,visibility .3s;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;visibility:visible;translate:-50% 0}
+#toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--wa);flex:none}
 /* header */
 #hdr{position:sticky;top:0;z-index:900;background:rgba(247,244,238,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
 #hdr.scrolled{border-color:var(--line);box-shadow:0 10px 30px -20px rgba(20,23,21,.18)}
@@ -480,8 +483,10 @@ footer h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:#7
 .ft-bottom .socials a{background:transparent;border-color:rgba(237,233,223,.2);color:#B9C4BA;box-shadow:none}
 .ft-bottom .socials a:hover{background:#7FC8A4;border-color:#7FC8A4;color:var(--deep)}
 .ft-credit{font-family:var(--serif);font-style:italic;color:#8FA095}
-/* plus toggle + links column above it (right side, clear of chat bubble) */
-#railFab{position:fixed;right:12px;bottom:96px;z-index:942;width:54px;height:54px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;box-shadow:var(--sh2);transition:transform .3s,background .3s}
+/* Tawk.to live chat pinned to the LEFT edge (JS also enforces against inline styles) */
+iframe[title="chat widget"],iframe[title="chat panel"],.tawk-min-container,#tawkchat-container,.tawk-chat-panel{left:12px!important;right:auto!important}
+/* plus toggle + links column on the RIGHT (chat is left now, so right stack sits lower) */
+#railFab{position:fixed;right:14px;bottom:78px;z-index:942;width:54px;height:54px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;box-shadow:var(--sh2);transition:transform .3s,background .3s}
 #railFab:hover{transform:scale(1.07);background:var(--green2)}
 #railFab .ic{width:22px;height:22px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 #railFab[aria-expanded="true"]{background:var(--orange)}
@@ -489,7 +494,7 @@ footer h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:#7
 #railFab .fab-tip{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;background:var(--ink);color:var(--paper);font-size:.7rem;font-weight:700;padding:6px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--sh1)}
 #railFab:hover .fab-tip,#railFab:focus-visible .fab-tip{opacity:1}
 @media (pointer:coarse){#railFab .fab-tip{display:none}}
-#rail{position:fixed;right:15px;bottom:160px;z-index:941;width:48px;display:flex;flex-direction:column;align-items:center;padding:8px 6px;background:rgba(253,251,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh2);max-height:calc(100vh - 260px);max-height:calc(100dvh - 260px);opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transform-origin:bottom center;transition:opacity .3s,transform .3s,visibility .3s}
+#rail{position:fixed;right:17px;bottom:142px;z-index:941;width:48px;display:flex;flex-direction:column;align-items:center;padding:8px 6px;background:rgba(253,251,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh2);max-height:calc(100vh - 240px);max-height:calc(100dvh - 240px);opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transform-origin:bottom center;transition:opacity .3s,transform .3s,visibility .3s}
 #rail.open{opacity:1;visibility:visible;transform:none}
 .rail-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;padding:2px;scrollbar-width:thin;scrollbar-color:var(--green) transparent}
 .rail-list::-webkit-scrollbar{width:4px}
@@ -504,7 +509,7 @@ footer h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:#7
 .rail-a .tip{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;background:var(--ink);color:var(--paper);font-size:.7rem;font-weight:700;padding:6px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--sh1)}
 .rail-a:hover .tip,.rail-a:focus-visible .tip{opacity:1}
 @media (pointer:coarse){.rail-a .tip{display:none}}
-#toTop{position:fixed;left:16px;bottom:16px;z-index:940;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;opacity:0;visibility:hidden;translate:0 12px;transition:.35s;box-shadow:var(--sh2)}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:940;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;opacity:0;visibility:hidden;translate:0 12px;transition:.35s;box-shadow:var(--sh2)}
 #toTop.show{opacity:1;visibility:visible;translate:0 0}
 #toTop:hover{background:var(--orange)}
 /* dialogs */
@@ -580,10 +585,12 @@ dialog::backdrop{background:rgba(15,36,28,.55);backdrop-filter:blur(3px)}
 .ft-grid{grid-template-columns:1fr}
 .pg-hint{margin-left:0;width:100%}
 .chan{grid-template-columns:1fr}
-#railFab{right:10px;bottom:88px;width:50px;height:50px}
-#rail{right:13px;bottom:148px;width:44px;max-height:calc(100vh - 240px);max-height:calc(100dvh - 240px)}
+#railFab{right:10px;bottom:70px;width:50px;height:50px}
+#rail{right:13px;bottom:130px;width:44px;max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px)}
 .rail-a{width:34px;height:34px}
 .rail-a .ic{width:15px;height:15px}
+#toTop{right:12px;bottom:12px;width:44px;height:44px}
+iframe[title="chat widget"],iframe[title="chat panel"],.tawk-min-container,#tawkchat-container,.tawk-chat-panel{left:8px!important}
 }
 @media (min-width:721px){.hero-chips-m{display:none}}
 @media (max-width:430px){
@@ -593,7 +600,6 @@ body{font-size:15.5px}
 .dp-grid{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr}
 .ex-nums{gap:12px}
-#toTop{left:12px;bottom:12px;width:44px;height:44px}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
@@ -610,6 +616,7 @@ html{scroll-behavior:auto}
 <div id="veil" aria-hidden="true"><div class="veil-in"><span class="veil-mark"><img src="1.png" alt=""></span><span class="veil-word">ROMAANNEXUS</span><i class="veil-line"></i></div></div>
 <div id="progress" aria-hidden="true"></div>
 <div id="cursor" aria-hidden="true" class="js-only"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <!-- SVG sprite -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -1252,8 +1259,8 @@ html{scroll-behavior:auto}
         <div class="c-card">
           <h3>Direct lines</h3>
           <div class="c-row" id="rowWa" hidden><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><div><small>WhatsApp · fastest</small><a id="waLink" href="#" target="_blank" rel="noopener"></a></div></div>
-          <div class="c-row" id="rowEmail" hidden><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><div><small>Email</small><a id="emailLink" href="#"></a></div></div>
-          <div class="c-row"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><div><small>Live chat</small><button type="button" id="chatOpen" style="font-weight:700;border-bottom:1px solid var(--green);color:var(--green)">Open live chat</button></div></div>
+          <div class="c-row" id="rowEmail" hidden><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><div><small>Email · tap to copy</small><a id="emailLink" href="#" data-copy-email></a></div></div>
+          <div class="c-row"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><div><small>Live chat · left corner</small><button type="button" id="chatOpen" style="font-weight:700;border-bottom:1px solid var(--green);color:var(--green)">Open live chat</button></div></div>
           <div class="c-row"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><div><small>Projects</small><a href="https://asadjevan.github.io/projects/" target="_blank" rel="noopener">asadjevan.github.io/projects</a></div></div>
           <div class="c-row"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><div><small>Founder</small><a href="https://asadjevan.online" target="_blank" rel="noopener">asadjevan.online</a></div></div>
           <div class="c-row"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><div><small>Location</small><span style="font-weight:700">Pakistan</span></div></div>
@@ -1295,7 +1302,7 @@ html{scroll-behavior:auto}
         <p class="ft-tag">Websites that sell. Stories that stay.</p>
         <p class="ft-cats">WEB · E-COMMERCE · AI · MEDIA</p>
         <p class="ft-loc"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>Pakistan → Worldwide.</p>
-        <a class="ft-mail" href="mailto:romaannexus@gmail.com">romaannexus@gmail.com</a><br>
+        <a class="ft-mail" href="mailto:romaannexus@gmail.com" data-copy-email>romaannexus@gmail.com</a><br>
         <a class="ft-founder" href="https://asadjevan.online" target="_blank" rel="noopener">Founder · asadjevan.online <svg class="ic" style="width:14px;height:14px" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <nav aria-label="Footer">
@@ -1358,9 +1365,9 @@ html{scroll-behavior:auto}
       <span><b>Project brief form</b><small>Tell us about your project in detail</small></span>
       <svg class="t-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
     </button>
-    <a class="talk-opt" id="talkMail" href="mailto:romaannexus@gmail.com">
+    <a class="talk-opt" id="talkMail" href="mailto:romaannexus@gmail.com" data-copy-email>
       <span class="t-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
-      <span><b>Email us</b><small>romaannexus@gmail.com</small></span>
+      <span><b>Email us</b><small>romaannexus@gmail.com · tap to copy</small></span>
       <svg class="t-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
     </a>
   </div>
@@ -1399,9 +1406,51 @@ var WA_READY = /^\d{8,15}$/.test(CONFIG.whatsapp);
 var WA_BASE = 'https://wa.me/'+CONFIG.whatsapp;
 var WA_URL = WA_READY ? WA_BASE+'?text='+encodeURIComponent('Hello Romaannexus, I would like to discuss a project.') : '';
 var loadedAt = Date.now();
+var RN_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5B41'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23F7F4EE' text-anchor='middle'%3ERN%3C/text%3E%3C/svg%3E";
 
 $('#year').textContent = new Date().getFullYear();
 if(WA_READY) $('#waNum').textContent = CONFIG.whatsappDisplay;
+
+/* ============ favicon: 17.png is declared in head; RN injected ONLY if that file ever fails ============ */
+(function(){
+  var t=new Image();
+  t.onerror=function(){
+    var l=document.createElement('link'); l.rel='icon'; l.href=RN_ICON; document.head.appendChild(l);
+  };
+  t.src='17.png';
+})();
+
+/* ============ toast + copy-to-clipboard (email always works, even with no mail app) ============ */
+var toastEl=$('#toast'), toastT=null;
+function toast(msg){
+  toastEl.textContent=msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastT);
+  toastT=setTimeout(function(){ toastEl.classList.remove('show'); },2800);
+}
+function legacyCopy(t){
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok=document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(function(){return true;},function(){return legacyCopy(t);});
+  }
+  return Promise.resolve(legacyCopy(t));
+}
+document.addEventListener('click', function(e){
+  var el=e.target.closest('[data-copy-email]');
+  if(!el) return;
+  copyText(CONFIG.email).then(function(ok){
+    toast(ok ? 'Email copied · '+CONFIG.email : CONFIG.email);
+  });
+});
 
 /* ============ graceful image fallback (repo filenames are exact; RN plate if a file ever goes missing) ============ */
 function phSvg(label){
@@ -1422,6 +1471,30 @@ window.addEventListener('error', function(e){
 $$('img').forEach(function(img){
   if(img.complete && img.naturalWidth===0 && !img.dataset.fb){ img.dataset.fb='1'; img.src=phSvg(img.alt||'Romaannexus'); }
 });
+
+/* ============ Tawk.to pinned LEFT (CSS + inline-style enforcer) ============ */
+var TW_SEL='iframe[title="chat widget"],iframe[title="chat panel"],.tawk-min-container,#tawkchat-container,.tawk-chat-panel';
+function tawkLeft(){
+  $$(TW_SEL).forEach(function(el){
+    if(el.style.getPropertyValue('left')!=='12px' || el.style.getPropertyValue('right')!=='auto'){
+      el.style.setProperty('left','12px','important');
+      el.style.setProperty('right','auto','important');
+    }
+  });
+}
+var twQueued=false;
+function queueTawk(){
+  if(twQueued) return; twQueued=true;
+  requestAnimationFrame(function(){ twQueued=false; tawkLeft(); });
+}
+if('MutationObserver' in window){
+  new MutationObserver(queueTawk).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});
+}
+window.Tawk_API = window.Tawk_API || {};
+['onLoad','onChatMaximized','onChatMinimized','onChatStarted','onChatEnded'].forEach(function(k){
+  window.Tawk_API[k]=function(){ tawkLeft(); setTimeout(tawkLeft,250); setTimeout(tawkLeft,900); };
+});
+setTimeout(tawkLeft,1200); setTimeout(tawkLeft,3000);
 
 /* ============ loading curtain + staged hero ============ */
 var veil=$('#veil'), veilDone=false;
@@ -1580,6 +1653,7 @@ $('#waSend').addEventListener('click', function(){
   window.open(WA_BASE+'?text='+encodeURIComponent(text), '_blank', 'noopener');
   waNote.textContent='WhatsApp opened with your message ready — press send there and we will reply personally.';
   waNote.classList.add('show');
+  toast('WhatsApp ready · press send in the app');
 });
 
 /* ============ socials renderer ============ */
@@ -1608,10 +1682,10 @@ if(WA_READY){
   var tw=$('#talkWa'); tw.hidden=false; tw.href=WA_URL;
 }
 
-/* ============ live chat ============ */
+/* ============ live chat (widget sits bottom-left) ============ */
 function openChat(){
   try{
-    if(window.Tawk_API && typeof window.Tawk_API.maximize==='function'){ window.Tawk_API.maximize(); return; }
+    if(window.Tawk_API && typeof window.Tawk_API.maximize==='function'){ window.Tawk_API.maximize(); tawkLeft(); return; }
   }catch(err){}
   goForm('');
 }
@@ -1620,19 +1694,19 @@ $('#chatOpen').addEventListener('click', openChat);
 /* ============ plus toggle + links column ============ */
 var railFab=$('#railFab'), rail=$('#rail'), railList=$('#railList');
 (function buildRail(){
-  function item(href,label,icon,cls,ext){
-    return '<a class="rail-a'+(cls?' '+cls:'')+'" href="'+href+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+' aria-label="'+label+'"><svg class="ic" aria-hidden="true"><use href="#'+icon+'"/></svg><span class="tip">'+label+'</span></a>';
+  function item(href,label,icon,cls,ext,copy){
+    return '<a class="rail-a'+(cls?' '+cls:'')+'" href="'+href+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+(copy?' data-copy-email':'')+' aria-label="'+label+'"><svg class="ic" aria-hidden="true"><use href="#'+icon+'"/></svg><span class="tip">'+label+'</span></a>';
   }
   var html='';
-  if(WA_READY) html+=item(WA_URL,'WhatsApp','i-wa','wa',true);
-  html+=item('mailto:'+CONFIG.email,'Email','i-mail','',false);
+  if(WA_READY) html+=item(WA_URL,'WhatsApp','i-wa','wa',true,false);
+  html+=item('mailto:'+CONFIG.email,'Email','i-mail','',false,true);
   html+='<button class="rail-a" type="button" id="railChat" aria-label="Live chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="tip">Live chat</span></button>';
   Object.keys(CONFIG.socials).forEach(function(k){
     var u=CONFIG.socials[k];
-    if(u && /^https:\/\//i.test(u) && SOCIAL_META[k]) html+=item(u.replace(/"/g,'&quot;'),SOCIAL_META[k][1],SOCIAL_META[k][0],'',true);
+    if(u && /^https:\/\//i.test(u) && SOCIAL_META[k]) html+=item(u.replace(/"/g,'&quot;'),SOCIAL_META[k][1],SOCIAL_META[k][0],'',true,false);
   });
-  html+=item(CONFIG.projectsUrl,'Projects','i-grid','',true);
-  html+=item(CONFIG.founderSite,'Founder site','i-user','',true);
+  html+=item(CONFIG.projectsUrl,'Projects','i-grid','',true,false);
+  html+=item(CONFIG.founderSite,'Founder site','i-user','',true,false);
   railList.innerHTML=html;
   $('#railChat').addEventListener('click', function(){ setRail(false); openChat(); });
 })();
@@ -1682,7 +1756,7 @@ if(DEV && !SB_READY){
   dn.innerHTML='<b>Development configuration notice</b><br>• Supabase project URL (CONFIG.supabaseUrl) is not set — form enquiries are email-only until you add it and run the SQL at the bottom of this file. WhatsApp sending works regardless.';
 }
 
-/* ============ contact form ============ */
+/* ============ contact form (Web3Forms + optional Supabase + mail-app fallback) ============ */
 var form=$('#enquiry'), status=$('#formStatus'), btn=$('#submitBtn'), btnLabel=$('#submitLabel');
 var SERVICES=['Website Development','E-commerce','AI & Automation','Media & Content','Motion Graphics','2D Animation','2D Game Development','Digital Marketing','Growth & Support','Truck Dispatching','Other'];
 var BUDGETS=['Under $500','$500-$1,500','$1,500-$5,000','$5,000+','Not sure yet'];
@@ -1708,6 +1782,7 @@ function sendEmail(p){
       access_key:CONFIG.web3formsKey,
       subject:'New enquiry — '+p.service+' — Romaannexus',
       from_name:'Romaannexus Website',
+      replyto:p.email,
       name:p.full_name, email:p.email, company:p.company||'—', country:p.country||'—',
       service:p.service, budget:p.budget||'—', timeline:p.timeline||'—',
       message:p.message, botcheck:p.botcheck||''
@@ -1728,6 +1803,10 @@ function sendSupabase(p){
       service:p.service, budget:p.budget, timeline:p.timeline, message:p.message, status:'new'
     })
   }).then(function(r){return r.ok;}).catch(function(){return false;});
+}
+function mailFallback(p){
+  var body='Name: '+p.full_name+'\nEmail: '+p.email+'\nCompany: '+(p.company||'—')+'\nCountry: '+(p.country||'—')+'\nService: '+p.service+'\nBudget: '+(p.budget||'—')+'\nTimeline: '+(p.timeline||'—')+'\n\n'+p.message;
+  window.location.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Project enquiry — '+p.service+' — '+p.full_name)+'&body='+encodeURIComponent(body);
 }
 form.addEventListener('submit', function(e){
   e.preventDefault();
@@ -1766,13 +1845,18 @@ form.addEventListener('submit', function(e){
     var emailOK = res[0].status==='fulfilled' && res[0].value===true;
     var sbOK = SB_READY && res[1] && res[1].status==='fulfilled' && res[1].value===true;
     if(SB_READY && !sbOK && console && console.warn) console.warn('Supabase insert failed — check URL, table schema and RLS policies.');
-    if(emailOK && sbOK){ setStatus('ok','Thank you — your enquiry was emailed to our team and saved to our system. We will reply soon.'); }
-    else if(emailOK){ setStatus('ok','Thank you — your enquiry was emailed to our team. We will reply soon.'); }
+    if(emailOK && sbOK){ setStatus('ok','Thank you — your enquiry was emailed to our team and saved to our system. We will reply soon.'); toast('Enquiry sent · we reply personally'); }
+    else if(emailOK){ setStatus('ok','Thank you — your enquiry was emailed to our team. We will reply soon.'); toast('Enquiry sent · we reply personally'); }
     else if(sbOK){ setStatus('warn','Your enquiry was saved to our system, but the email notification failed. For anything urgent, please use WhatsApp or live chat.'); }
-    else{ setStatus('err','Sorry — your enquiry could not be sent right now. Please try again in a minute, or reach us on WhatsApp.'); }
+    else{
+      mailFallback(p);
+      setStatus('warn','Our send service did not respond, so your email app opened with the enquiry ready — press send there, or message us on WhatsApp.');
+      toast('Email app opened · press send there');
+    }
     if(emailOK||sbOK){ form.reset(); try{ localStorage.setItem('rx-last', String(Date.now())); }catch(err){} }
   }).catch(function(){
-    setStatus('err','Something went wrong while sending. Please try again or use WhatsApp.');
+    mailFallback(p);
+    setStatus('warn','Something went wrong while sending — your email app opened with the enquiry ready instead.');
   }).finally(function(){
     sending=false; btn.classList.remove('loading'); btn.disabled=false; btnLabel.textContent='Send Enquiry';
   });
@@ -2006,13 +2090,24 @@ REPO-CONFIRMED ASSET MAP (GitHub Pages root, CNAME → romaannexus.online):
 17.png 192x192 brand mark — favicon, apple-touch-icon, JSON-LD logo
 19.jpeg founder portrait (About)
 
-GOOGLE SEARCH LOGO:
-• 17.png is declared first in <head> and as absolute URL in JSON-LD
-  "logo"/"image", so Google can crawl and attach it to search results.
+ICON / SEARCH LOGO:
+• Only 17.png is declared as <link rel="icon"> — no SVG fallback link in
+  head, because browsers prefer SVG and would show RN over your logo.
+  RN is injected by JS only if 17.png fails to load.
+• JSON-LD logo/image use the absolute https://romaannexus.online/17.png.
 • Google refreshes search favicons on recrawl: after deploying, open
   Search Console → URL Inspection → https://romaannexus.online/ →
   Request Indexing to speed up the logo appearing in results.
-• The RN data-URI icon remains only as a never-blank browser fallback.
+
+EMAIL:
+• Every email touchpoint copies romaannexus@gmail.com to the clipboard
+  with a visible toast, and still opens the mail app via mailto.
+• Form sends via Web3Forms; if the service ever fails, the visitor's
+  mail app opens with the full enquiry pre-filled so nothing is lost.
+
+CHAT: Tawk.to widget is pinned to the LEFT edge (CSS + inline-style
+enforcer). The plus-toggle links column and back-to-top sit on the
+RIGHT, stacked so nothing overlaps at any viewport.
 =====================================================================
 -->
 </body>
