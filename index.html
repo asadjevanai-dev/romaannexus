@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Romaannexus — Independent Digital Studio">
 <meta name="twitter:description" content="Websites that sell. Stories that stay. Pakistan → Worldwide.">
 <meta name="twitter:image" content="https://romaannexus.online/2.png">
-<!-- ONLY the real 17.png mark is declared as the icon (no SVG fallback link here: browsers prefer SVG and would show RN instead of your logo). RN is injected by JS only if 17.png ever fails. -->
+<!-- Only the real 17.png mark is declared as icon (browsers prefer SVG, so no SVG fallback link here). RN is injected by JS only if 17.png ever fails. -->
 <link rel="icon" type="image/png" sizes="192x192" href="17.png">
 <link rel="shortcut icon" type="image/png" href="17.png">
 <link rel="apple-touch-icon" href="17.png">
@@ -483,32 +483,31 @@ footer h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;color:#7
 .ft-bottom .socials a{background:transparent;border-color:rgba(237,233,223,.2);color:#B9C4BA;box-shadow:none}
 .ft-bottom .socials a:hover{background:#7FC8A4;border-color:#7FC8A4;color:var(--deep)}
 .ft-credit{font-family:var(--serif);font-style:italic;color:#8FA095}
-/* Tawk.to live chat pinned to the LEFT edge (JS also enforces against inline styles) */
-iframe[title="chat widget"],iframe[title="chat panel"],.tawk-min-container,#tawkchat-container,.tawk-chat-panel{left:12px!important;right:auto!important}
-/* plus toggle + links column on the RIGHT (chat is left now, so right stack sits lower) */
-#railFab{position:fixed;right:14px;bottom:78px;z-index:942;width:54px;height:54px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;box-shadow:var(--sh2);transition:transform .3s,background .3s}
+/* Tawk.to live chat pinned LEFT (JS enforces against inline styles too) */
+iframe[src*="tawk.to"],iframe[title="chat widget"],iframe[title="chat panel"],[id*="tawkchat"],[class*="tawk-min"],[class*="tawk-chat"],[class*="tawk-panel"]{left:12px!important;right:auto!important}
+/* floating links dock: vertically CENTRED on the right edge, bigger, every label visible */
+#linkDock{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:941;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-height:72vh}
+#linkPanel{width:216px;background:rgba(253,251,247,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh3);padding:10px;overflow-y:auto;max-height:calc(72vh - 70px);opacity:0;visibility:hidden;transform:translateX(14px) scale(.96);transform-origin:right center;transition:opacity .3s,transform .3s,visibility .3s;scrollbar-width:thin;scrollbar-color:var(--green) transparent}
+#linkPanel.open{opacity:1;visibility:visible;transform:none}
+#linkPanel::-webkit-scrollbar{width:5px}
+#linkPanel::-webkit-scrollbar-track{background:transparent}
+#linkPanel::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px;border:0}
+#linkPanel::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+.dock-head{font-family:var(--mono);font-size:.58rem;letter-spacing:.26em;color:var(--mut);padding:2px 8px 7px}
+.dock-list{display:flex;flex-direction:column;gap:5px}
+.dock-row{display:flex;align-items:center;gap:11px;padding:6px 8px;border-radius:12px;color:var(--ink2);transition:background .2s,transform .2s,color .2s;text-align:left;width:100%}
+.dock-row:hover{background:var(--paper2);transform:translateX(-3px);color:var(--ink)}
+.dock-ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--green);box-shadow:var(--sh1);flex:none;transition:.2s}
+.dock-row:hover .dock-ic{background:var(--green);border-color:var(--green);color:var(--paper)}
+.dock-row.wa .dock-ic{background:var(--wa);border-color:var(--wa);color:#fff}
+.dock-row.wa:hover .dock-ic{background:var(--wa2)}
+.dock-ic .ic{width:18px;height:18px}
+.dock-row .lbl{font-size:.83rem;font-weight:700;letter-spacing:.01em;line-height:1.25}
+#railFab{width:54px;height:54px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;box-shadow:var(--sh2);transition:transform .3s,background .3s;flex:none}
 #railFab:hover{transform:scale(1.07);background:var(--green2)}
 #railFab .ic{width:22px;height:22px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 #railFab[aria-expanded="true"]{background:var(--orange)}
 #railFab[aria-expanded="true"] .ic{transform:rotate(45deg)}
-#railFab .fab-tip{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;background:var(--ink);color:var(--paper);font-size:.7rem;font-weight:700;padding:6px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--sh1)}
-#railFab:hover .fab-tip,#railFab:focus-visible .fab-tip{opacity:1}
-@media (pointer:coarse){#railFab .fab-tip{display:none}}
-#rail{position:fixed;right:17px;bottom:142px;z-index:941;width:48px;display:flex;flex-direction:column;align-items:center;padding:8px 6px;background:rgba(253,251,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh2);max-height:calc(100vh - 240px);max-height:calc(100dvh - 240px);opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transform-origin:bottom center;transition:opacity .3s,transform .3s,visibility .3s}
-#rail.open{opacity:1;visibility:visible;transform:none}
-.rail-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;padding:2px;scrollbar-width:thin;scrollbar-color:var(--green) transparent}
-.rail-list::-webkit-scrollbar{width:4px}
-.rail-list::-webkit-scrollbar-track{background:transparent}
-.rail-list::-webkit-scrollbar-thumb{background:var(--green);border-radius:99px;border:0}
-.rail-list::-webkit-scrollbar-thumb:hover{background:var(--orange)}
-.rail-a{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--green);box-shadow:var(--sh1);transition:transform .2s,background .2s,color .2s;flex:none}
-.rail-a:hover{transform:scale(1.1);background:var(--green);border-color:var(--green);color:var(--paper)}
-.rail-a.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-.rail-a.wa:hover{background:var(--wa2)}
-.rail-a .ic{width:17px;height:17px}
-.rail-a .tip{position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;background:var(--ink);color:var(--paper);font-size:.7rem;font-weight:700;padding:6px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:var(--sh1)}
-.rail-a:hover .tip,.rail-a:focus-visible .tip{opacity:1}
-@media (pointer:coarse){.rail-a .tip{display:none}}
 #toTop{position:fixed;right:16px;bottom:16px;z-index:940;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;opacity:0;visibility:hidden;translate:0 12px;transition:.35s;box-shadow:var(--sh2)}
 #toTop.show{opacity:1;visibility:visible;translate:0 0}
 #toTop:hover{background:var(--orange)}
@@ -585,12 +584,14 @@ dialog::backdrop{background:rgba(15,36,28,.55);backdrop-filter:blur(3px)}
 .ft-grid{grid-template-columns:1fr}
 .pg-hint{margin-left:0;width:100%}
 .chan{grid-template-columns:1fr}
-#railFab{right:10px;bottom:70px;width:50px;height:50px}
-#rail{right:13px;bottom:130px;width:44px;max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px)}
-.rail-a{width:34px;height:34px}
-.rail-a .ic{width:15px;height:15px}
+#linkDock{right:12px;max-height:70vh}
+#linkPanel{width:190px;max-height:calc(70vh - 66px)}
+.dock-ic{width:36px;height:36px}
+.dock-ic .ic{width:16px;height:16px}
+.dock-row .lbl{font-size:.77rem}
+#railFab{width:50px;height:50px}
 #toTop{right:12px;bottom:12px;width:44px;height:44px}
-iframe[title="chat widget"],iframe[title="chat panel"],.tawk-min-container,#tawkchat-container,.tawk-chat-panel{left:8px!important}
+iframe[src*="tawk.to"],iframe[title="chat widget"],iframe[title="chat panel"],[id*="tawkchat"],[class*="tawk-min"],[class*="tawk-chat"],[class*="tawk-panel"]{left:8px!important}
 }
 @media (min-width:721px){.hero-chips-m{display:none}}
 @media (max-width:430px){
@@ -1329,10 +1330,13 @@ html{scroll-behavior:auto}
   </div>
 </footer>
 
-<!-- plus toggle: click shows all links above, click again hides -->
-<button id="railFab" class="js-only" aria-label="Show all links" aria-expanded="false" aria-controls="rail"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="fab-tip">Links</span></button>
-<div id="rail" class="js-only" role="navigation" aria-label="Quick contact and social links">
-  <div class="rail-list" id="railList"></div>
+<!-- floating links dock: vertically centred right edge, labelled rows, plus toggle -->
+<div id="linkDock" class="js-only">
+  <div id="linkPanel" role="navigation" aria-label="Quick contact and social links">
+    <div class="dock-head">CONNECT · ROMAANNEXUS</div>
+    <div class="dock-list" id="dockList"></div>
+  </div>
+  <button id="railFab" aria-label="Hide all links" aria-expanded="true" aria-controls="linkPanel"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
 </div>
 <button id="toTop" class="js-only" aria-label="Back to top"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
 
@@ -1411,16 +1415,14 @@ var RN_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' view
 $('#year').textContent = new Date().getFullYear();
 if(WA_READY) $('#waNum').textContent = CONFIG.whatsappDisplay;
 
-/* ============ favicon: 17.png is declared in head; RN injected ONLY if that file ever fails ============ */
+/* favicon: 17.png declared in head; RN injected ONLY if that file ever fails */
 (function(){
   var t=new Image();
-  t.onerror=function(){
-    var l=document.createElement('link'); l.rel='icon'; l.href=RN_ICON; document.head.appendChild(l);
-  };
+  t.onerror=function(){ var l=document.createElement('link'); l.rel='icon'; l.href=RN_ICON; document.head.appendChild(l); };
   t.src='17.png';
 })();
 
-/* ============ toast + copy-to-clipboard (email always works, even with no mail app) ============ */
+/* toast + clipboard */
 var toastEl=$('#toast'), toastT=null;
 function toast(msg){
   toastEl.textContent=msg;
@@ -1447,12 +1449,10 @@ function copyText(t){
 document.addEventListener('click', function(e){
   var el=e.target.closest('[data-copy-email]');
   if(!el) return;
-  copyText(CONFIG.email).then(function(ok){
-    toast(ok ? 'Email copied · '+CONFIG.email : CONFIG.email);
-  });
+  copyText(CONFIG.email).then(function(ok){ toast(ok ? 'Email copied · '+CONFIG.email : CONFIG.email); });
 });
 
-/* ============ graceful image fallback (repo filenames are exact; RN plate if a file ever goes missing) ============ */
+/* graceful image fallback */
 function phSvg(label){
   var safe = String(label||'Romaannexus').replace(/&/g,'&amp;').replace(/</g,'&lt;').slice(0,80);
   var s = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'>"
@@ -1472,13 +1472,23 @@ $$('img').forEach(function(img){
   if(img.complete && img.naturalWidth===0 && !img.dataset.fb){ img.dataset.fb='1'; img.src=phSvg(img.alt||'Romaannexus'); }
 });
 
-/* ============ Tawk.to pinned LEFT (CSS + inline-style enforcer) ============ */
-var TW_SEL='iframe[title="chat widget"],iframe[title="chat panel"],.tawk-min-container,#tawkchat-container,.tawk-chat-panel';
+/* ============ Tawk.to pinned LEFT: force left on the widget iframe AND any fixed-position wrapper ============ */
+function forceLeft(el){
+  if(el.style.getPropertyValue('left')!=='12px' || el.style.getPropertyValue('right')!=='auto'){
+    el.style.setProperty('left','12px','important');
+    el.style.setProperty('right','auto','important');
+  }
+}
 function tawkLeft(){
-  $$(TW_SEL).forEach(function(el){
-    if(el.style.getPropertyValue('left')!=='12px' || el.style.getPropertyValue('right')!=='auto'){
-      el.style.setProperty('left','12px','important');
-      el.style.setProperty('right','auto','important');
+  var nodes=document.querySelectorAll('iframe[src*="tawk.to"],iframe[title="chat widget"],iframe[title="chat panel"],[id*="tawkchat"],[class*="tawk-min"],[class*="tawk-chat"],[class*="tawk-panel"]');
+  nodes.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(el.tagName==='IFRAME' || r.width < window.innerWidth*0.6){ forceLeft(el); }
+    var p=el.parentElement;
+    while(p && p!==document.body){
+      var cs=getComputedStyle(p);
+      if(cs.position==='fixed' && p.getBoundingClientRect().width < window.innerWidth*0.6){ forceLeft(p); }
+      p=p.parentElement;
     }
   });
 }
@@ -1494,9 +1504,9 @@ window.Tawk_API = window.Tawk_API || {};
 ['onLoad','onChatMaximized','onChatMinimized','onChatStarted','onChatEnded'].forEach(function(k){
   window.Tawk_API[k]=function(){ tawkLeft(); setTimeout(tawkLeft,250); setTimeout(tawkLeft,900); };
 });
-setTimeout(tawkLeft,1200); setTimeout(tawkLeft,3000);
+[600,1500,3000,6000].forEach(function(ms){ setTimeout(tawkLeft,ms); });
 
-/* ============ loading curtain + staged hero ============ */
+/* loading curtain + staged hero */
 var veil=$('#veil'), veilDone=false;
 function liftVeil(){
   if(veilDone) return; veilDone=true;
@@ -1510,7 +1520,7 @@ else{
   setTimeout(liftVeil, 1600);
 }
 
-/* ============ header / progress / to-top / parallax ============ */
+/* header / progress / to-top / parallax */
 var hdr=$('#hdr'), prog=$('#progress'), toTop=$('#toTop'), chips=$$('.hero-media .chip');
 var wide = window.matchMedia('(min-width: 721px)');
 var ticking=false;
@@ -1535,7 +1545,7 @@ window.addEventListener('scroll', onScroll, {passive:true});
 onScroll();
 toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: RM?'auto':'smooth'}); });
 
-/* ============ reveals ============ */
+/* reveals */
 var revealEls = $$('.reveal').filter(function(el){ return el.id!=='heroCopy' && el.id!=='heroMedia'; });
 if(RM || !('IntersectionObserver' in window)){
   revealEls.forEach(function(el){ el.classList.add('in'); });
@@ -1547,7 +1557,7 @@ if(RM || !('IntersectionObserver' in window)){
 }
 if(RM){ $$('animateMotion').forEach(function(a){ a.remove(); }); }
 
-/* ============ scrollspy ============ */
+/* scrollspy */
 var spySections = $$('[data-spy]');
 var navLinks = $$('.nav-a');
 if('IntersectionObserver' in window){
@@ -1565,7 +1575,7 @@ if('IntersectionObserver' in window){
   spySections.forEach(function(s){ spy.observe(s); });
 }
 
-/* ============ mobile menu ============ */
+/* mobile menu */
 var menuBtn=$('#menuBtn'), mm=$('#mobileMenu'), menuClose=$('#menuClose');
 function openMenu(){
   mm.hidden=false; document.body.classList.add('lock');
@@ -1584,7 +1594,7 @@ menuClose.addEventListener('click', closeMenu);
 $$('.mm-links a, .mm-foot a', mm).forEach(function(a){ a.addEventListener('click', closeMenu); });
 document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !mm.hidden) closeMenu(); });
 
-/* ============ custom cursor (desktop only) ============ */
+/* custom cursor (desktop only) */
 if(window.matchMedia('(pointer: fine)').matches && !RM){
   var cur=$('#cursor'), cx=-100, cy=-100, tx=-100, ty=-100, curOn=false;
   document.addEventListener('mousemove', function(e){ tx=e.clientX; ty=e.clientY; if(!curOn){curOn=true; cur.style.opacity='.6';} });
@@ -1595,7 +1605,7 @@ if(window.matchMedia('(pointer: fine)').matches && !RM){
   (function loop(){ cx+=(tx-cx)*.18; cy+=(ty-cy)*.18; cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)'; requestAnimationFrame(loop); })();
 }else{ var c=$('#cursor'); if(c) c.remove(); }
 
-/* ============ FAQ accordion ============ */
+/* FAQ accordion */
 $$('.faq-item').forEach(function(item){
   var q=$('.faq-q',item), a=$('.faq-a',item);
   q.addEventListener('click', function(){
@@ -1610,7 +1620,7 @@ window.addEventListener('resize', function(){
   var open=$('.faq-item.open .faq-a'); if(open) open.style.maxHeight=open.scrollHeight+'px';
 });
 
-/* ============ contact channel switch: WhatsApp default, form optional ============ */
+/* contact channel switch */
 var chanWa=$('#chanWa'), chanForm=$('#chanForm'), paneWa=$('#paneWa'), paneForm=$('#paneForm');
 var serviceSelect=$('#f-service');
 function setChan(mode){
@@ -1632,10 +1642,7 @@ function goForm(service){
   setTimeout(function(){ $('#f-name').focus({preventScroll:true}); }, 450);
 }
 $$('[data-service]').forEach(function(el){
-  el.addEventListener('click', function(e){
-    e.preventDefault();
-    goForm(el.getAttribute('data-service'));
-  });
+  el.addEventListener('click', function(e){ e.preventDefault(); goForm(el.getAttribute('data-service')); });
 });
 
 /* WhatsApp composer */
@@ -1656,7 +1663,7 @@ $('#waSend').addEventListener('click', function(){
   toast('WhatsApp ready · press send in the app');
 });
 
-/* ============ socials renderer ============ */
+/* socials renderer */
 var SOCIAL_META={instagram:['i-ig','Instagram'],facebook:['i-fb','Facebook'],youtube:['i-yt','YouTube'],tiktok:['i-tt','TikTok'],x:['i-x','X'],github:['i-gh','GitHub'],linkedin:['i-li','LinkedIn']};
 function socialAnchors(){
   var html='';
@@ -1671,7 +1678,7 @@ function socialAnchors(){
 $('#socialsContact').innerHTML = socialAnchors();
 $('#socialsFooter').innerHTML = socialAnchors();
 
-/* ============ contact channels ============ */
+/* contact channels */
 if(CONFIG.email){
   $('#rowEmail').hidden=false;
   var em=$('#emailLink'); em.href='mailto:'+CONFIG.email; em.textContent=CONFIG.email;
@@ -1682,7 +1689,7 @@ if(WA_READY){
   var tw=$('#talkWa'); tw.hidden=false; tw.href=WA_URL;
 }
 
-/* ============ live chat (widget sits bottom-left) ============ */
+/* live chat (widget bottom-left) */
 function openChat(){
   try{
     if(window.Tawk_API && typeof window.Tawk_API.maximize==='function'){ window.Tawk_API.maximize(); tawkLeft(); return; }
@@ -1691,42 +1698,39 @@ function openChat(){
 }
 $('#chatOpen').addEventListener('click', openChat);
 
-/* ============ plus toggle + links column ============ */
-var railFab=$('#railFab'), rail=$('#rail'), railList=$('#railList');
-(function buildRail(){
-  function item(href,label,icon,cls,ext,copy){
-    return '<a class="rail-a'+(cls?' '+cls:'')+'" href="'+href+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+(copy?' data-copy-email':'')+' aria-label="'+label+'"><svg class="ic" aria-hidden="true"><use href="#'+icon+'"/></svg><span class="tip">'+label+'</span></a>';
+/* ============ floating links dock: centred right, labelled, plus toggle ============ */
+var railFab=$('#railFab'), linkPanel=$('#linkPanel'), dockList=$('#dockList');
+(function buildDock(){
+  function row(href,label,icon,cls,ext,copy){
+    return '<a class="dock-row'+(cls?' '+cls:'')+'" href="'+href+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+(copy?' data-copy-email':'')+'><span class="dock-ic"><svg class="ic" aria-hidden="true"><use href="#'+icon+'"/></svg></span><span class="lbl">'+label+'</span></a>';
   }
   var html='';
-  if(WA_READY) html+=item(WA_URL,'WhatsApp','i-wa','wa',true,false);
-  html+=item('mailto:'+CONFIG.email,'Email','i-mail','',false,true);
-  html+='<button class="rail-a" type="button" id="railChat" aria-label="Live chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="tip">Live chat</span></button>';
+  if(WA_READY) html+=row(WA_URL,'WhatsApp','i-wa','wa',true,false);
+  html+=row('mailto:'+CONFIG.email,'Email','i-mail','',false,true);
+  html+='<button class="dock-row" type="button" id="dockChat"><span class="dock-ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="lbl">Live chat</span></button>';
   Object.keys(CONFIG.socials).forEach(function(k){
     var u=CONFIG.socials[k];
-    if(u && /^https:\/\//i.test(u) && SOCIAL_META[k]) html+=item(u.replace(/"/g,'&quot;'),SOCIAL_META[k][1],SOCIAL_META[k][0],'',true,false);
+    if(u && /^https:\/\//i.test(u) && SOCIAL_META[k]) html+=row(u.replace(/"/g,'&quot;'),SOCIAL_META[k][1],SOCIAL_META[k][0],'',true,false);
   });
-  html+=item(CONFIG.projectsUrl,'Projects','i-grid','',true,false);
-  html+=item(CONFIG.founderSite,'Founder site','i-user','',true,false);
-  railList.innerHTML=html;
-  $('#railChat').addEventListener('click', function(){ setRail(false); openChat(); });
+  html+=row(CONFIG.projectsUrl,'Projects','i-grid','',true,false);
+  html+=row(CONFIG.founderSite,'Founder site','i-user','',true,false);
+  dockList.innerHTML=html;
+  $('#dockChat').addEventListener('click', openChat);
 })();
-function setRail(open){
-  rail.classList.toggle('open', open);
+function setDock(open){
+  linkPanel.classList.toggle('open', open);
   railFab.setAttribute('aria-expanded', String(open));
   railFab.setAttribute('aria-label', open?'Hide all links':'Show all links');
-  try{ localStorage.setItem('rx-rail', open?'1':'0'); }catch(e){}
+  try{ localStorage.setItem('rx-dock', open?'1':'0'); }catch(e){}
 }
-railFab.addEventListener('click', function(){ setRail(!rail.classList.contains('open')); });
-document.addEventListener('keydown', function(e){ if(e.key==='Escape' && rail.classList.contains('open')) setRail(false); });
-document.addEventListener('click', function(e){
-  if(rail.classList.contains('open') && !rail.contains(e.target) && !railFab.contains(e.target)) setRail(false);
-});
+railFab.addEventListener('click', function(){ setDock(!linkPanel.classList.contains('open')); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape' && linkPanel.classList.contains('open')) setDock(false); });
 (function(){
-  var saved=null; try{ saved=localStorage.getItem('rx-rail'); }catch(e){}
-  setRail(saved==='1');
+  var saved=null; try{ saved=localStorage.getItem('rx-dock'); }catch(e){}
+  setDock(saved!==null ? saved==='1' : true);
 })();
 
-/* ============ contact choice popup ============ */
+/* contact choice popup */
 var talk=$('#talk');
 $$('[data-talk]').forEach(function(el){
   el.addEventListener('click', function(e){
@@ -1739,7 +1743,7 @@ $('#talkClose').addEventListener('click', function(){ talk.close(); });
 talk.addEventListener('click', function(e){ if(e.target===talk) talk.close(); });
 $('#talkForm').addEventListener('click', function(){ talk.close(); goForm(''); });
 
-/* ============ privacy dialog ============ */
+/* privacy dialog */
 var dlg=$('#privacy');
 $$('.privacy-open').forEach(function(b){
   b.addEventListener('click', function(){
@@ -1749,14 +1753,14 @@ $$('.privacy-open').forEach(function(b){
 $('#privacyClose').addEventListener('click', function(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
 dlg.addEventListener('click', function(e){ if(e.target===dlg && dlg.close) dlg.close(); });
 
-/* ============ dev configuration note ============ */
+/* dev note */
 if(DEV && !SB_READY){
   var dn=$('#devNote');
   dn.style.display='block';
   dn.innerHTML='<b>Development configuration notice</b><br>• Supabase project URL (CONFIG.supabaseUrl) is not set — form enquiries are email-only until you add it and run the SQL at the bottom of this file. WhatsApp sending works regardless.';
 }
 
-/* ============ contact form (Web3Forms + optional Supabase + mail-app fallback) ============ */
+/* contact form */
 var form=$('#enquiry'), status=$('#formStatus'), btn=$('#submitBtn'), btnLabel=$('#submitLabel');
 var SERVICES=['Website Development','E-commerce','AI & Automation','Media & Content','Motion Graphics','2D Animation','2D Game Development','Digital Marketing','Growth & Support','Truck Dispatching','Other'];
 var BUDGETS=['Under $500','$500-$1,500','$1,500-$5,000','$5,000+','Not sure yet'];
@@ -2073,41 +2077,19 @@ create policy "anon_insert_enquiries"
 -- CONNECT: paste Project URL (Settings → Data API) into CONFIG.supabaseUrl.
 
 REPO-CONFIRMED ASSET MAP (GitHub Pages root, CNAME → romaannexus.online):
-1.png  square RN logo — header, mobile menu, loading curtain
-2.png  RN wave banner — vision texture + Open Graph / Twitter share image
-3.png  wide RN wordmark — footer plate
-6.png  hero studio workstation
-7.png  Commerce Atelier (e-commerce)
-8.png  Leadflow Business (desktop + mobile)
-9.png  dispatch workstation (US route map + load board)
-10.png semi-truck highway (dispatch hero)
-11.png motion / 2D animation monitor
-12.png Pixel Arcade game screen
-13.png founder desk (About overlap)
-14.png dispatch operations truck (studio strip)
-15.png AI / software code workspace (studio strip)
-16.png creator camera + editing desk (Creator Portfolio)
-17.png 192x192 brand mark — favicon, apple-touch-icon, JSON-LD logo
-19.jpeg founder portrait (About)
+1.png square RN logo · 2.png RN wave banner (vision + share) · 3.png wide
+RN wordmark (footer) · 6.png hero · 7/8/12/16.png work · 9/10.png dispatch
+11/14/15.png studio strip · 13.png founder desk · 17.png 192x192 favicon +
+JSON-LD logo · 19.jpeg founder portrait.
 
-ICON / SEARCH LOGO:
-• Only 17.png is declared as <link rel="icon"> — no SVG fallback link in
-  head, because browsers prefer SVG and would show RN over your logo.
-  RN is injected by JS only if 17.png fails to load.
-• JSON-LD logo/image use the absolute https://romaannexus.online/17.png.
-• Google refreshes search favicons on recrawl: after deploying, open
-  Search Console → URL Inspection → https://romaannexus.online/ →
-  Request Indexing to speed up the logo appearing in results.
-
-EMAIL:
-• Every email touchpoint copies romaannexus@gmail.com to the clipboard
-  with a visible toast, and still opens the mail app via mailto.
-• Form sends via Web3Forms; if the service ever fails, the visitor's
-  mail app opens with the full enquiry pre-filled so nothing is lost.
-
-CHAT: Tawk.to widget is pinned to the LEFT edge (CSS + inline-style
-enforcer). The plus-toggle links column and back-to-top sit on the
-RIGHT, stacked so nothing overlaps at any viewport.
+LAYOUT NOTES:
+• Tawk.to widget is forced to the LEFT edge (CSS + inline-style enforcer
+  that also walks fixed-position wrappers, re-applied on every mutation).
+• The floating links dock is vertically CENTRED on the right edge, with
+  larger 40px icons and every label always visible; the plus button
+  toggles it (rotates to × when open). Open by default; choice remembered.
+• Back-to-top sits bottom-right, clear of the centred dock and the
+  left-side chat bubble at every viewport.
 =====================================================================
 -->
 </body>
